@@ -1,10 +1,10 @@
-import { Award, Hammer } from 'lucide-react'
+import { Award, Hammer, Trophy } from 'lucide-react'
 import { projects, smallProjects } from '../data/portfolio'
 import { LinkBadge, NextPage, PageIntro } from '../components/Editorial'
 import PageEmblem from '../components/PageEmblem'
 import ProjectGallery from '../components/ProjectGallery'
 
-const contextIcons = { award: Award, scratch: Hammer }
+const contextIcons = { award: Award, trophy: Trophy, scratch: Hammer }
 
 function ProjectContext({ context }) {
   const Icon = contextIcons[context.icon] || Award
