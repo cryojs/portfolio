@@ -91,11 +91,11 @@ test('navigation transitions, keyboard focus, history, and deep links', async ({
   await expect(page.locator('h1')).toContainText('from thought')
   await expect(page.locator('h1')).toBeFocused()
   await expect(page.locator('.page-wipe')).toHaveCount(0)
-  await page.goto('/#projects/readify')
-  await expect(page.locator('#project-readify details')).toHaveCount(0)
-  await expect(page.locator('#project-readify h2')).toBeFocused()
+  await page.goto('/#projects/posty')
+  await expect(page.locator('#project-posty details')).toHaveCount(0)
+  await expect(page.locator('#project-posty h2')).toBeFocused()
   await page.reload()
-  await expect(page.locator('#project-readify details')).toHaveCount(0)
+  await expect(page.locator('#project-posty details')).toHaveCount(0)
   await page.goBack()
   await expect(page).toHaveURL(/#projects$/)
   await page.goBack()
@@ -204,7 +204,7 @@ test('email fallback and broken screenshot keep the page usable', async ({
     'couldn’t copy automatically',
   )
   await page.goto('/#projects')
-  const gallery = page.locator('.project-readify .project-gallery')
+  const gallery = page.locator('.project-friction .project-gallery')
   await gallery.locator('.gallery-track button').nth(1).click()
   await gallery.locator('.gallery-stage img').evaluate((img) => {
     img.src = '/deliberately-missing.png'

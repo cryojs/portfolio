@@ -117,52 +117,6 @@ export const projects = [
     },
   },
   {
-    id: 'readify',
-    title: 'Readify',
-    dates: 'Sept. 2026 to Oct. 2026',
-    description: 'A cross-browser accessibility extension that personalizes typography and uses AI to explain and answer questions about webpages.',
-    tech: ['WXT', 'React', 'TypeScript', 'Gemini API', 'Groq API', 'xAI API'],
-    github: 'https://github.com/CryoJS/readify',
-    storeLinks: [
-      { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/readify/cpdfcocmpacdfogkbgjggdokppbffafb' },
-      { label: 'Firefox', href: 'https://addons.mozilla.org/en-CA/firefox/addon/readify-web/' },
-    ],
-    media: {
-      image: '/projects/readify/wiki-ask-ai.webp',
-      width: 1093,
-      height: 1168,
-      video: '/projects/readify/showcase.mp4',
-      alt: 'Readify browser extension answering a question about a webpage',
-      position: 'center top',
-      gallery: [
-        {
-          type: 'video',
-          src: '/projects/readify/showcase.mp4',
-          poster: '/projects/readify/video-poster.jpg',
-          alt: 'Readify browser extension demo on Wikipedia',
-        },
-        {
-          type: 'image',
-          src: '/projects/readify/wiki-base.webp',
-          caption: 'original page · before Readify',
-          alt: 'Readify on a Wikipedia article before accessibility settings are applied',
-        },
-        {
-          type: 'image',
-          src: '/projects/readify/wiki-ask-ai.webp',
-          caption: 'ask AI about the page',
-          alt: 'Readify asking AI to explain a Wikipedia article',
-        },
-        {
-          type: 'image',
-          src: '/projects/readify/wiki-typography.webp',
-          caption: 'fonts, spacing & readability',
-          alt: 'Readify typography controls applied to a Wikipedia article',
-        },
-      ],
-    },
-  },
-  {
     id: 'friction',
     title: 'Friction',
     dates: 'Sept. 2026',
@@ -289,6 +243,19 @@ export const projects = [
 
 // Smaller builds, listed compactly beneath the main spreads.
 export const smallProjects = [
+  {
+    id: 'readify',
+    title: 'Readify',
+    dates: 'Sept. 2026 to Oct. 2026',
+    description: 'A cross-browser accessibility extension that personalizes typography and uses AI to explain and answer questions about webpages.',
+    tech: ['WXT', 'React', 'TypeScript', 'Gemini API', 'Groq API', 'xAI API'],
+    github: 'https://github.com/CryoJS/readify',
+    storeLinks: [
+      { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/readify/cpdfcocmpacdfogkbgjggdokppbffafb' },
+      { label: 'Firefox', href: 'https://addons.mozilla.org/en-CA/firefox/addon/readify-web/' },
+    ],
+    image: { src: '/projects/readify/wiki-ask-ai.webp', alt: 'Readify browser extension answering a question about a webpage' },
+  },
   {
     id: 'refrain',
     title: 'Refrain',
