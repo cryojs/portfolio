@@ -256,10 +256,6 @@
   align-items: center;
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
-.small-project + .small-project {
-  padding-top: clamp(32px, 4vw, 48px);
-  border-top: 1px solid var(--hairline);
-}
 .small-project-thumb {
   aspect-ratio: 16 / 10;
   overflow: hidden;
