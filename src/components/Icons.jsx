@@ -23,14 +23,3 @@ export function InstagramIcon({ className = '' }) {
     </svg>
   )
 }
-
-// A lightbulb charged with the bolt from the projects emblem: ideas becoming things.
-export function IdeaIcon({ className = '' }) {
-  return (
-    <svg aria-hidden="true" className={`idea-icon ${className}`} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.7.5 1.1 1.3 1.1 2.1v.7h5.6v-.7c0-.8.4-1.6 1.1-2.1A6.5 6.5 0 0 0 12 2.5Z" stroke="currentColor" strokeWidth="2" />
-      <path d="M9.6 20h4.8M10.6 22.5h2.8" stroke="currentColor" strokeWidth="2" />
-      <path className="idea-bolt" d="M13.1 5.6 10.3 10h3.4l-2.6 4.2" stroke="#ffd84a" strokeWidth="2" />
-    </svg>
-  )
-}
