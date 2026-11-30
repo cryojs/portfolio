@@ -88,7 +88,7 @@ export default function Projects({ headingRef }) {
               <article id={`project-${item.id}`} className={`small-project project-${item.id}`} key={item.id}>
                 {item.image && (
                   <div className="small-project-thumb">
-                    <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+                    <img src={item.image.src} alt={item.image.alt} decoding="async" />
                   </div>
                 )}
                 <div className="small-project-info">
