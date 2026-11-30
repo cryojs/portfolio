@@ -42,9 +42,10 @@ test('project spreads alternate sides on desktop and lead with their kicker', as
     const gallery = spread.querySelector('.project-gallery').getBoundingClientRect()
     return info.x < gallery.x ? 'left' : 'right'
   }))
-  expect(sides).toEqual(['left', 'right', 'left', 'right'])
+  expect(sides).toEqual(['left', 'right', 'left'])
   await expect(page.locator('.small-projects .small-project.project-refrain h3')).toHaveText('Refrain')
-  const readify = page.locator('.project-readify .project-info')
+  await expect(page.locator('.small-projects .small-project.project-readify h3')).toHaveText('Readify')
+  const readify = page.locator('.project-readify .small-project-info')
   await expect(readify.locator('.project-meta')).toContainText('2026')
   await expect(page.locator('.project-friction .project-context')).toContainText('hack the north', { ignoreCase: true })
   await expect(readify.locator('.link-badge')).toHaveCount(3)
