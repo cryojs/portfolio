@@ -264,6 +264,6 @@ export const smallProjects = [
     tech: ['Next.js', 'React', 'TypeScript', 'dnd-kit', 'Recharts'],
     github: 'https://github.com/CryoJS/refrain',
     live: 'https://refrain-timer.vercel.app/',
-    image: { src: '/projects/refrain/refrain-timer.png', alt: 'Refrain focus timer beside a task list' },
+    image: { src: '/projects/refrain/refrain-timer.webp', alt: 'Refrain focus timer beside a task list' },
   },
 ]
