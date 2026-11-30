@@ -48,9 +48,9 @@ export default function About({ headingRef }) {
               </LinkBadge>
             </li>
             <li>
-              turning shower thoughts into{' '}
+              turning inspiration into ideas into working{' '}
               <LinkBadge brand="ideas" href="#projects">
-                working projects
+                projects
               </LinkBadge>
             </li>
             <li>
