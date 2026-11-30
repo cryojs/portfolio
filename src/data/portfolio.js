@@ -57,7 +57,8 @@ export const experience = [
     location: 'Thornhill, ON',
     dates: 'Sept. 2024 to June 2026',
     highlights: [
-      'Led a beginner section teaching Python and an advanced section teaching data structures, algorithms, and C++.',
+      'Joined the CS Club executive team as project coordinator, then became president.',
+      'Created two new sections for the CS Club, one on data structures and algorithms and one on C++, building on its beginner Python lessons and teaching dozens of students.',
       'Wrote and taught a 5-part competitive programming curriculum covering time complexity, prefix sums, data structures, recursion, and greedy algorithms.',
       ['Open-sourced the curriculum as the ', dsaHandbook, ', a presentation-style guide to competitive programming fundamentals.'],
     ],

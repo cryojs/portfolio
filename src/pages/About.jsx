@@ -120,14 +120,14 @@ export default function About({ headingRef }) {
                 <article className="about-experience-item" key="competitive-programming">
                   <span className="about-experience-mark" aria-hidden="true">•</span>
                   <p className="about-experience-line">
-                    practiced competitive programming on{' '}
+                    solved 900+ competitive programming problems on{' '}
                     <LinkBadge
                       brand="dmoj"
                       href={profile.links.dmoj}
                       external
                     >
                       DMOJ
-                    </LinkBadge>{' and '}
+                    </LinkBadge>, practiced on{' '}
                     <LinkBadge
                       brand="leetcode"
                       href={profile.links.leetcode}
