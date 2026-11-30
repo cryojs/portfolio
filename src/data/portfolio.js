@@ -57,6 +57,7 @@ export const experience = [
     location: 'Thornhill, ON',
     dates: 'Sept. 2024 to June 2026',
     highlights: [
+      'Led a beginner section teaching Python and an advanced section teaching data structures, algorithms, and C++.',
       'Wrote and taught a 5-part competitive programming curriculum covering time complexity, prefix sums, data structures, recursion, and greedy algorithms.',
       ['Open-sourced the curriculum as the ', dsaHandbook, ', a presentation-style guide to competitive programming fundamentals.'],
     ],
@@ -207,8 +208,8 @@ export const projects = [
     id: 'tidebreak',
     title: 'Tidebreak',
     dates: 'Apr. 2026 to July 2026',
-    context: { icon: 'scratch', prefix: 'built from scratch on MonoGame,', label: 'no Unity or Godot' },
-    description: 'A 2D platformer with hand-written physics for wall jumps, slides, ziplines, and swimming, plus water that spreads by flood fill. The in-game level editor has save, load, and grouped undo/redo, all running on my own stack, queue, BST, and merge sort.',
+    context: { icon: 'scratch', prefix: 'built from scratch on', label: 'MonoGame' },
+    description: 'A 2D platformer with hand-written physics for wall jumps, slides, ziplines, and swimming, plus water that spreads by flood fill. The in-game level editor has save, load, and undo/redo, all running on my own stack, queue, BST, and merge sort.',
     tech: ['C#', 'MonoGame', 'Gum UI'],
     github: 'https://github.com/CryoJS/tidebreak',
     media: {
