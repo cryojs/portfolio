@@ -89,17 +89,23 @@ export const projects = [
           alt: 'Posty demo: asking Posty by voice to deliver to a room while the control room shows its route and lidar',
         },
         {
-          type: 'image',
-          src: '/projects/posty/control-room.webp',
-          caption: 'live lidar, route & voice',
-          alt: 'Posty control room showing a 3D floor map with live lidar, the planned route, camera feed and delivery controls',
-        },
-        {
           type: 'video',
           src: '/projects/posty/delivery.mp4',
           poster: '/projects/posty/delivery-poster.jpg',
           caption: 'delivering drinks irl',
           alt: 'The real Posty driving down a hallway to deliver a tray of drinks to a teammate',
+        },
+        {
+          type: 'image',
+          src: '/projects/posty/landing.webp',
+          caption: 'paper-cutout landing page',
+          alt: 'Posty landing page: a paper-cutout Paris with the Eiffel Tower and delivery robots at a crossroads',
+        },
+        {
+          type: 'image',
+          src: '/projects/posty/control-room.webp',
+          caption: 'live lidar, route & voice',
+          alt: 'Posty control room showing a 3D floor map with live lidar, the planned route, camera feed and delivery controls',
         },
         {
           type: 'image',
@@ -109,9 +115,15 @@ export const projects = [
         },
         {
           type: 'image',
-          src: '/projects/posty/landing.webp',
-          caption: 'paper-cutout landing page',
-          alt: 'Posty landing page: a paper-cutout Paris with the Eiffel Tower and delivery robots at a crossroads',
+          src: '/projects/posty/team-coding.webp',
+          caption: 'hacking with the team',
+          alt: 'Jason at the hackathon with the Posty control room open on his laptop while teammates work behind him',
+        },
+        {
+          type: 'image',
+          src: '/projects/posty/first-place.webp',
+          caption: '1st place at terminal hacks',
+          alt: 'The Posty team on stage holding the Terminal Hacks first place cheque for $6,000',
         },
       ],
     },
