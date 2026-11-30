@@ -54,10 +54,14 @@ export default function Projects({ headingRef }) {
                   <Award className="project-context-icon" aria-hidden="true" size={14} strokeWidth={2.2} />
                   <span>
                     {item.context.prefix}{' '}
-                    <a href={item.context.href} target="_blank" rel="noreferrer">
-                      {item.context.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
+                    {item.context.href ? (
+                      <a href={item.context.href} target="_blank" rel="noreferrer">
+                        {item.context.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      item.context.label
+                    )}
                   </span>
                 </p>
               )}

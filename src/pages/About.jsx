@@ -48,28 +48,7 @@ export default function About({ headingRef }) {
               </LinkBadge>
             </li>
             <li>
-              building{' '}
-              <LinkBadge
-                brand="readify"
-                href="#projects/readify"
-              >
-                Readify
-              </LinkBadge>
-              , a browser extension for a more personal reading experience, now available on{' '}
-              <LinkBadge
-                brand="chrome"
-                href="https://chromewebstore.google.com/detail/readify/cpdfcocmpacdfogkbgjggdokppbffafb"
-                external
-              >
-                Chrome Web Store
-              </LinkBadge>{' '}and{' '}
-              <LinkBadge
-                brand="firefox"
-                href="https://addons.mozilla.org/en-CA/firefox/addon/readify-web/"
-                external
-              >
-                Firefox Add-ons
-              </LinkBadge>
+              building <LinkBadge href="#projects">cool things</LinkBadge>
             </li>
             <li>
               elsewhere:{' '}
@@ -97,6 +76,16 @@ export default function About({ headingRef }) {
           <span className="section-kicker">previously:</span>
         </div>
         <div className="about-experience-list">
+          <article className="about-experience-item" key="posty">
+            <span className="about-experience-mark" aria-hidden="true">•</span>
+            <p className="about-experience-line">
+              built{' '}
+              <LinkBadge brand="posty" href="#projects/posty">
+                Posty
+              </LinkBadge>
+              , a voice-controlled delivery robot that won 1st place at Terminal Hacks
+            </p>
+          </article>
           <article className="about-experience-item" key="governor-general">
             <span className="about-experience-mark" aria-hidden="true">•</span>
             <p className="about-experience-line">won the Governor General&apos;s Academic Medal from my high school</p>
