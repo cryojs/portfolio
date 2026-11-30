@@ -1,8 +1,30 @@
-import { Award } from 'lucide-react'
+import { Award, Hammer } from 'lucide-react'
 import { projects, smallProjects } from '../data/portfolio'
 import { LinkBadge, NextPage, PageIntro } from '../components/Editorial'
 import PageEmblem from '../components/PageEmblem'
 import ProjectGallery from '../components/ProjectGallery'
+
+const contextIcons = { award: Award, scratch: Hammer }
+
+function ProjectContext({ context }) {
+  const Icon = contextIcons[context.icon] || Award
+  return (
+    <p className="project-context">
+      <Icon className="project-context-icon" aria-hidden="true" size={14} strokeWidth={2.2} />
+      <span>
+        {context.prefix}{' '}
+        {context.href ? (
+          <a href={context.href} target="_blank" rel="noreferrer">
+            {context.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          context.label
+        )}
+      </span>
+    </p>
+  )
+}
 
 const storeBrands = {
   chrome: ['chrome', 'Chrome Web Store'],
@@ -49,22 +71,7 @@ export default function Projects({ headingRef }) {
                 <span className="project-dates">{item.dates}</span>
               </p>
               <h2 tabIndex={-1}>{item.title}</h2>
-              {item.context && (
-                <p className="project-context">
-                  <Award className="project-context-icon" aria-hidden="true" size={14} strokeWidth={2.2} />
-                  <span>
-                    {item.context.prefix}{' '}
-                    {item.context.href ? (
-                      <a href={item.context.href} target="_blank" rel="noreferrer">
-                        {item.context.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      item.context.label
-                    )}
-                  </span>
-                </p>
-              )}
+              {item.context && <ProjectContext context={item.context} />}
               <p className="project-description">{item.description}</p>
               <p className="project-tech">
                 <span className="project-tech-label">built with</span>
