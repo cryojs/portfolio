@@ -207,7 +207,8 @@ export const projects = [
     id: 'tidebreak',
     title: 'Tidebreak',
     dates: 'Apr. 2026 to July 2026',
-    description: 'A 2D platformer with custom movement and water physics, plus a complete in-game level editor with undo and redo.',
+    context: { icon: 'scratch', prefix: 'built from scratch on MonoGame,', label: 'no Unity or Godot' },
+    description: 'A 2D platformer with hand-written physics for wall jumps, slides, ziplines, and swimming, plus water that spreads by flood fill. The in-game level editor has save, load, and grouped undo/redo, all running on my own stack, queue, BST, and merge sort.',
     tech: ['C#', 'MonoGame', 'Gum UI'],
     github: 'https://github.com/CryoJS/tidebreak',
     media: {
