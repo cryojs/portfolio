@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { ChevronsRight, Globe } from 'lucide-react'
-import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons'
+import { GithubIcon, IdeaIcon, InstagramIcon, LinkedinIcon } from './Icons'
 import Silhouette from './Silhouette'
 
 export function Star({ className = '', brand = false, ...props }) {
@@ -177,7 +177,7 @@ const brandImages = {
 }
 
 export function BrandMark({ brand }) {
-  const Icon = { github: GithubIcon, linkedin: LinkedinIcon, instagram: InstagramIcon, web: Globe }[brand]
+  const Icon = { github: GithubIcon, linkedin: LinkedinIcon, instagram: InstagramIcon, web: Globe, ideas: IdeaIcon }[brand]
   const image = brandImages[brand]
   const className = `brand-mark brand-mark-${brand}${image ? ' brand-mark-image' : ''}`
   return <span className={className} aria-hidden="true">
