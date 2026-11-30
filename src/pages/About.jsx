@@ -86,7 +86,7 @@ export default function About({ headingRef }) {
               <LinkBadge brand="posty" href="#projects/posty">
                 Posty
               </LinkBadge>
-              , a voice-controlled delivery robot that won 1st place at Terminal Hacks
+              , a voice-controlled delivery robot that won 1st place out of 25 teams at Terminal X26
             </p>
           </article>
           <article className="about-experience-item" key="governor-general">
