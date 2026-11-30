@@ -1837,6 +1837,26 @@ summary {
   background: #0a66c2;
 }
 
+.brand-mark-ideas {
+  background: #172ce8;
+  border-radius: 50%;
+}
+
+.brand-mark-ideas .idea-bolt {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.link-badge-ideas:is(:hover, :focus-visible) .idea-bolt {
+  animation: idea-flicker .7s steps(1, end) both;
+}
+
+@keyframes idea-flicker {
+  0%, 30%, 60% { opacity: 1; }
+  15%, 45% { opacity: .2; }
+  100% { opacity: 1; transform: scale(1.12); }
+}
+
 .brand-mark-image {
   width: 20px;
   height: 20px;
@@ -1919,6 +1939,7 @@ summary {
 .link-badge-linkedin { --badge-bg: #c8e1f4; }
 .link-badge-instagram { --badge-bg: #f6d3e6; }
 .link-badge-web { --badge-bg: #d4ddff; }
+.link-badge-ideas { --badge-bg: #dcd9ff; }
 .inner-page .link-badge:is(:hover, :focus-visible) {
   background: color-mix(in srgb, white 50%, var(--badge-bg, #d8ddff));
   color: var(--ink);
@@ -1959,7 +1980,7 @@ summary {
   .site-footer { flex-wrap: wrap; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-spread *, .inner-page .link-badge { animation: none !important; transition: none !important; }
+  .project-spread *, .inner-page .link-badge, .inner-page .link-badge .idea-bolt { animation: none !important; transition: none !important; }
   .inner-page .link-badge:is(:hover, :focus-visible) { transform: none; }
 }
 
