@@ -16,7 +16,7 @@ export const education = {
   school: 'University of Waterloo',
   degree: 'Bachelor of Computer Science, Co-op',
   location: 'Waterloo, ON',
-  dates: 'Sept. 2026 to expected Apr. 2031',
+  dates: 'Sept. 2026 to expected Apr. 2030',
 }
 
 const dsaHandbook = { brand: 'github', label: 'DSA Handbook', href: 'https://github.com/cryojs/DSA-Handbook' }
