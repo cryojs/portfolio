@@ -176,7 +176,7 @@ export default function About({ headingRef }) {
         </section>
         <div className="education-details">
           <p className="education-degree">{education.degree}</p>
-          <p className="education-dates">started 2026, expected 2030</p>
+          <p className="education-dates">expected 2030</p>
         </div>
       </div>
 
