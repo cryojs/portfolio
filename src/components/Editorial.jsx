@@ -167,6 +167,7 @@ const brandLabels = {
 const brandImages = {
   waterloo: '/logos/uw-transparent.webp',
   readify: '/logos/readify.png',
+  posty: '/logos/posty.svg',
   dmoj: '/logos/dmoj.png',
   leetcode: '/logos/leetcode.png',
   github: '/logos/github.svg',
@@ -188,7 +189,7 @@ export function LinkBadge({ href, brand, image, children, external = false, clas
   const badgeClassName = `link-badge${brand ? ` link-badge-${brand}` : ''}${className ? ` ${className}` : ''}`
   const mark = image
     ? <span className="brand-mark brand-mark-image" aria-hidden="true"><img src={image} alt="" /></span>
-    : <BrandMark brand={brand} />
+    : brand ? <BrandMark brand={brand} /> : null
   const content = <>{mark}{children}</>
 
   if (external) {
