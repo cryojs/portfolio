@@ -71,7 +71,7 @@ export const projects = [
     id: 'posty',
     title: 'Posty',
     dates: 'Nov. 2026',
-    context: { prefix: '1st of 25 teams at', label: 'Terminal X26', href: 'https://events.cantutor.ai/results' },
+    context: { icon: 'trophy', prefix: '1st at', label: 'Terminal X26', href: 'https://events.cantutor.ai/results' },
     description: 'A voice-controlled delivery robot that maps a building with lidar and drives itself to any room, with a live 3D control room in the browser.',
     tech: ['ROS 2', 'Python', 'React', 'TypeScript', 'Three.js', 'VoiceOS'],
     github: 'https://github.com/CryoJS/posty',
