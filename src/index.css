@@ -731,60 +731,45 @@ summary {
   overflow: clip;
   z-index: 0;
 }
-.cyber-fragments {
+/* The same quiet backdrop on every page: a pool of the blue behind the
+   emblem, faint spiral arms winding out of it, a little floating glass. */
+.backdrop-glow {
   position: absolute;
-  width: 100%;
-  height: max(1040px, 69.444444vw);
+  inset: 0 0 auto;
+  height: 1000px;
+  background: radial-gradient(560px 420px at 76% 290px, rgb(35 35 255 / .2), rgb(35 35 255 / .06) 45%, transparent 72%);
+}
+.backdrop-arcs {
+  position: absolute;
   top: 0;
   left: 0;
-}
-.fragment-blue {
-  fill: #172ce8;
-  opacity: 0.33;
-}
-.fragment-line {
+  width: 100%;
+  height: 1000px;
   fill: none;
-  stroke: #7993ff;
+  stroke: #2323ff;
   stroke-width: 1;
-  opacity: 0.3;
+  opacity: .38;
+  mask-image: radial-gradient(900px 640px at 76% 290px, #000 20%, transparent 75%);
 }
-.fragment-dots {
-  color: #92a5ed;
-  opacity: 0.16;
+.backdrop-arcs path:nth-child(2) { opacity: .7; }
+.backdrop-arcs path:nth-child(3) { opacity: .45; }
+.glass-shard.backdrop-shard {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--size) * 1px);
 }
-.fragment-target {
-  stroke: #172ce8;
-  stroke-width: 12;
-  opacity: 0.24;
+/* Backdrop glass skips sampling what is behind it; a tint reads the same. */
+.backdrop-shard .glass-pane { backdrop-filter: none; background-color: rgb(35 35 255 / .1); }
+.theme-paper .backdrop-glow {
+  background: radial-gradient(560px 420px at 76% 290px, rgb(35 35 255 / .1), rgb(35 35 255 / .03) 45%, transparent 72%);
 }
-.fragment-target ellipse + ellipse {
-  stroke-width: 2;
+.theme-paper .backdrop-arcs { opacity: .28; }
+@media (prefers-reduced-motion: reduce) {
+  .cyber-backdrop .glass-float { animation: none; }
 }
-.fragment-target path {
-  stroke-width: 1;
-}
-.cyber-grid {
-  position: absolute;
-  width: 65%;
-  height: 760px;
-  right: -20%;
-  top: -370px;
-  transform: rotate(22deg);
-  background-image:
-    linear-gradient(#8ca0e327 1px, transparent 1px),
-    linear-gradient(90deg, #8ca0e327 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: linear-gradient(black, transparent);
-}
-.theme-paper .fragment-blue {
-  opacity: 0.14;
-}
-.theme-paper .fragment-dots {
-  color: #172ce8;
-  opacity: 0.3;
-}
-.theme-paper .fragment-line {
-  stroke: #172ce8;
+@media (max-width: 760px) {
+  .glass-shard.backdrop-shard { width: calc(var(--size) * .6px); }
+  .backdrop-shard:nth-of-type(n + 3) { display: none; }
 }
 .photo-placeholder .photo-empty {
   background:
@@ -834,14 +819,6 @@ summary {
 @media (max-width: 760px) {
   .cyber-backdrop {
     top: var(--header-height);
-  }
-  .cyber-fragments {
-    height: 850px;
-    opacity: 0.7;
-  }
-  .cyber-grid {
-    width: 80%;
-    right: -25%;
   }
 }
 
@@ -946,46 +923,6 @@ summary {
   to {
     opacity: 1;
   }
-}
-.fragment-orbit {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 3;
-  opacity: 0.3;
-}
-.cyber-backdrop--about .cyber-grid {
-  transform: rotate(-18deg);
-  right: -40%;
-  opacity: 0.4;
-}
-.cyber-backdrop--about .fragment-blue {
-  opacity: 0.2;
-}
-.cyber-backdrop--work .cyber-grid {
-  transform: rotate(-8deg);
-  top: 170px;
-  right: -48%;
-}
-.cyber-backdrop--work .fragment-orbit {
-  stroke-width: 1;
-}
-.cyber-backdrop--projects .cyber-grid {
-  transform: rotate(38deg);
-  right: -35%;
-  top: 30px;
-}
-.cyber-backdrop--projects .fragment-orbit {
-  stroke-width: 9;
-  opacity: 0.18;
-}
-.cyber-backdrop--contact .cyber-grid {
-  display: none;
-}
-.cyber-backdrop--contact .fragment-blue {
-  opacity: 0.16;
-}
-.cyber-backdrop--contact .fragment-orbit {
-  stroke-width: 2;
 }
 @media (prefers-reduced-motion: reduce) {
   .page,
@@ -1315,8 +1252,6 @@ summary {
 }
 .about-experience-list { gap: 20px; }
 .about-experience-line { max-width: 940px; }
-.cyber-backdrop:not(.cyber-backdrop--home) .fragment-orbit { opacity: .12; }
-.cyber-backdrop:not(.cyber-backdrop--home) .fragment-blue { opacity: .2; }
 .theme-paper .page-emblem { opacity: .82; }
 @media (max-width: 1100px) {
   .page-intro h1 > .page-emblem { width: 250px; right: -30px; top: -35px; }

@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { PhotoStack } from '../components/Editorial'
-import { Burst, DottedGraphic, PhotoMotif } from '../components/CyberGraphics'
+import GlassField from '../components/GlassField'
+import HomeStar from '../components/HomeStar'
 import Silhouette from '../components/Silhouette'
-import ProjectGlyph from '../components/ProjectGlyph'
-import OrbitVortex from '../components/OrbitVortex'
+import StarGlow from '../components/StarGlow'
+import { DEPTH } from '../components/depth'
 import { photographGroups } from '../data/editorial'
 import './Home.css'
 
@@ -59,14 +60,23 @@ export default function Home({ headingRef }) {
   useEffect(() => {
     const scene = sceneRef.current
     const plane = scene.querySelector('.world-objects .orbit-plane')
+    const title = scene.querySelector('.home-title')
+    // Background layers ride at their own depths; the flare rides with the name.
+    const layers = [...scene.querySelectorAll('.star-glow [data-depth]')].map((node) => [node, DEPTH[node.dataset.depth]])
+    // Nearer shards slide further and turn toward the pointer.
+    const shards = [...scene.querySelectorAll('.glass-shard')].map((node) => {
+      const field = node.classList.contains('field-shard')
+      return [node, parseFloat(node.style.getPropertyValue('--depth')) || 0, field ? 900 : 420, field ? 36 : 50]
+    })
     const canMove = window.matchMedia('(min-width: 901px) and (hover: hover) and (prefers-reduced-motion: no-preference)')
     const target = { x: 0, y: 0 }
     let rect = scene.getBoundingClientRect()
     let frame = 0
     let last = 0
 
-    // A short, frame-rate-independent response. Only one compositor transform
-    // changes; no inherited CSS variables or layout reads on pointer events.
+    // A short, frame-rate-independent response. Every depth layer and shard
+    // gets its own compositor transform, written straight to the element so
+    // nothing else in the scene restyles. No layout reads on pointer events.
     const tick = (now) => {
       const dt = last ? Math.min(now - last, 40) : 16
       last = now
@@ -74,7 +84,15 @@ export default function Home({ headingRef }) {
       const current = motionRef.current
       current.x += (target.x - current.x) * ease
       current.y += (target.y - current.y) * ease
-      plane.style.transform = `translate3d(${-current.x * 12}px, ${-current.y * 8}px, 0) rotateY(${current.x * 3}deg) rotateX(calc(var(--tilt) + ${-current.y * 2}deg))`
+      const { x, y } = current
+      plane.style.transform = `translate3d(${-x * DEPTH.plane}px, ${-y * DEPTH.plane * 0.6}px, 0) rotateY(${x * DEPTH.planeTurn}deg) rotateX(calc(var(--tilt) + ${-y * DEPTH.planeTilt}deg))`
+      title.style.transform = `translate3d(${-x * DEPTH.title}px, ${-y * DEPTH.title * 0.6}px, 0)`
+      for (const [node, depth] of layers) {
+        node.style.transform = `translate3d(${-x * depth}px, ${-y * depth * 0.6}px, 0)`
+      }
+      for (const [node, depth, lens, turn] of shards) {
+        node.style.transform = `perspective(${lens}px) translate3d(${-x * depth}px, ${-y * depth * 0.6}px, 0) rotateY(${x * turn}deg) rotateX(${-y * turn}deg)`
+      }
       if (Math.abs(target.x - current.x) > 0.0005 || Math.abs(target.y - current.y) > 0.0005) {
         frame = requestAnimationFrame(tick)
       } else {
@@ -101,6 +119,8 @@ export default function Home({ headingRef }) {
       target.x = target.y = 0
       motionRef.current.x = motionRef.current.y = 0
       plane.style.removeProperty('transform')
+      title.style.removeProperty('transform')
+      for (const [node] of [...layers, ...shards]) node.style.removeProperty('transform')
     }
     const measure = () => { rect = scene.getBoundingClientRect() }
     const observer = new ResizeObserver(measure)
@@ -123,10 +143,10 @@ export default function Home({ headingRef }) {
 
   return (
     <section ref={sceneRef} className="home-scene">
-      <div className="scene-light" aria-hidden="true" />
-      <OrbitVortex motionRef={motionRef} />
+      <StarGlow motionRef={motionRef} />
 
       <div className="home-title">
+        <HomeStar />
         <p className="greeting">hi! i’m</p>
         <h1 ref={headingRef} tabIndex={-1}>
           <span className="name-highlight"><span className="name-word">jason</span></span>{' '}
@@ -144,33 +164,33 @@ export default function Home({ headingRef }) {
       <div className="home-world world-objects">
         <div className="orbit-plane">
           <a href="#about" data-slot="about" className="scene-object slot-about about-object" aria-label="about · the person behind the screen">
-            <PhotoStack photos={photographGroups.spain} className="about-photo-stack" />
-            <span className="object-label">about <span>↗</span></span>
+            {/* The portrait set in a block of glass, like the other links are
+                glass, so it reads as a way in rather than a gallery photo. */}
+            <span className="about-glass">
+              <PhotoStack photos={photographGroups.spain} className="about-photo-stack" />
+            </span>
+            <span className="object-label"><i aria-hidden="true">01</i>about <span>↗</span></span>
           </a>
           <a href="#work" data-slot="work" className="scene-object slot-work work-object" aria-label="work · my experience">
             <span className="object-art">
-              <Burst className="plush-burst dotted" />
-              <Silhouette kind="bear" finish="cobalt" />
+              <Silhouette kind="bear" finish="glass" />
             </span>
-            <span className="object-label">work <span>↗</span></span>
+            <span className="object-label"><i aria-hidden="true">02</i>work <span>↗</span></span>
           </a>
-          <a href="#projects" data-slot="projects" className="scene-object slot-projects projects-object">
+          <a href="#projects" data-slot="projects" className="scene-object slot-projects projects-object" aria-label="projects · what i've built">
             <span className="object-art">
-              <DottedGraphic className="object-dots project-dots" kind="cloud" />
-              <ProjectGlyph />
+              <Silhouette kind="quill" finish="glass" />
             </span>
-            <span className="object-label">projects <span>↗</span></span>
+            <span className="object-label"><i aria-hidden="true">03</i>projects <span>↗</span></span>
           </a>
-          <a href="#contact" data-slot="contact" className="scene-object slot-contact contact-object">
+          <a href="#contact" data-slot="contact" className="scene-object slot-contact contact-object" aria-label="contact · get in touch">
             <span className="object-art">
-              <DottedGraphic className="object-dots contact-dots" kind="letter" />
-              <Silhouette kind="letter" finish="cobalt" />
+              <Silhouette kind="letter" finish="glass" />
             </span>
-            <span className="object-label">contact <span>↗</span></span>
+            <span className="object-label"><i aria-hidden="true">04</i>contact <span>↗</span></span>
           </a>
           <div data-slot="photo-right" className="scene-object slot-photo-right scene-photo" aria-label="a set of Spain and Toronto photographs">
             <PhotoStack photos={photographGroups.toronto} className="toronto-photo-stack" />
-            <PhotoMotif variant="toronto" />
           </div>
           <div data-slot="photo-left" className="scene-object slot-photo-left scene-photo scene-photo-secondary" aria-label="a group of travel photographs">
             <PhotoStack photos={photographGroups.travel} className="travel-photo-stack" />
@@ -178,6 +198,7 @@ export default function Home({ headingRef }) {
         </div>
       </div>
 
+      <GlassField />
     </section>
   )
 }

@@ -228,7 +228,7 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
     page.locator('.scene-topline, .scene-bottom, .scene-side'),
   ).toHaveCount(0)
   await expect(page.locator('.silhouette-bear')).toBeVisible()
-  await expect(page.locator('.project-glyph')).toBeVisible()
+  await expect(page.locator('.projects-object .silhouette-quill')).toBeVisible()
   await expect(page.locator('.silhouette-letter')).toBeVisible()
   await theme.click()
   await page.reload()

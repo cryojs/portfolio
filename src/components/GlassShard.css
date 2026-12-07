@@ -1,0 +1,49 @@
+/* Floating glass, shared by the home scene and the other pages' backdrops:
+   a softened, brightened pane of whatever is behind, one crisp reflection,
+   and edges that catch the light unevenly. */
+.glass-shard {
+  position: absolute;
+  left: calc(50% + var(--x) * 100%);
+  top: calc(50% + var(--y) * 110%);
+  width: calc(var(--size) * 100%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: var(--turn);
+  pointer-events: none;
+}
+.glass-float {
+  position: absolute;
+  inset: 0;
+  animation: shard-drift 9s ease-in-out infinite alternate;
+}
+.glass-shard:nth-child(even) .glass-float { animation-duration: 11s; animation-direction: alternate-reverse; }
+.glass-pane {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--clip);
+  /* A faint tint and one crisp reflection that slides as the shard turns. */
+  background:
+    linear-gradient(115deg, transparent 42%, #ffffff26 42% 47%, transparent 47% 49%, #ffffff55 49% 50%, transparent 50%) 50% 50% / 260% 260%,
+    linear-gradient(160deg, #ffffff14, rgb(35 35 255 / .1) 60%, #ffffff08);
+  backdrop-filter: blur(3px) brightness(1.3) saturate(1.2);
+}
+.glass-shard svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glass-shard polygon, .glass-shard path { fill: none; vector-effect: non-scaling-stroke; }
+.glass-edge { stroke-width: 1; }
+.glass-edge-blue { stroke: var(--volt, #2323ff); stroke-width: 1.2; opacity: .6; transform: translate(-1.5%, 1.5%); }
+.theme-paper .glass-edge { stroke: #1a1aa8; opacity: .75; }
+.theme-paper .glass-edge-blue { stroke: #fff; opacity: 1; }
+.theme-paper .glass-pane {
+  background:
+    linear-gradient(115deg, transparent 38%, rgb(26 26 168 / .22) 38% 41%, #fffffff0 41% 47%, transparent 47% 49%, #fff 49% 50.5%, transparent 50.5%) 50% 50% / 260% 260%,
+    linear-gradient(160deg, rgb(35 35 255 / .14), rgb(35 35 255 / .26) 60%, rgb(35 35 255 / .1));
+}
+@keyframes shard-drift {
+  to { transform: translate(4%, -6%) rotate(4deg); }
+}
