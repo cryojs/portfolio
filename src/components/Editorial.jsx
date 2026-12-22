@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { ChevronsRight, Globe } from 'lucide-react'
 import { PyIndex } from './Code'
-import usePixelReveal from './usePixelReveal'
+import usePictureFade from './usePictureFade'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons'
 
 export function Star({ className = '', brand = false, ...props }) {
@@ -32,27 +32,23 @@ export function Star({ className = '', brand = false, ...props }) {
   )
 }
 
-// Every photo stays mounted, so the next one can build up over the last. Click the photo for the next, or pick a segment.
+// Every photo stays mounted, so the next one can fade in over the last. Click the photo for the next, or pick a segment.
 export function PhotoGallery({ photos }) {
-  const [{ active, previous }, setView] = useState({ active: 0, previous: null })
-  const show = (index) =>
-    setView((view) => (index === view.active ? view : { active: index, previous: view.active }))
+  const { box, active, previous, show } = usePictureFade()
   const next = (active + 1) % photos.length
-  const flash = usePixelReveal(active, '.is-active')
   return (
     <div className="photo-gallery">
-      <div className="photo-frame">
+      <div className="photo-frame" ref={box}>
         {photos.map((photo, index) => (
           <img
             key={photo.src}
             src={photo.src}
             alt={index === active ? photo.alt : ''}
-            className={index === active ? 'is-active' : index === previous ? 'is-previous' : undefined}
+            data-picture={index === active ? 'in' : index === previous ? 'out' : undefined}
             style={{ objectPosition: photo.position }}
             decoding="async"
           />
         ))}
-        <span ref={flash} className="pixel-flash" aria-hidden="true" />
         <button
           type="button"
           className="photo-next"

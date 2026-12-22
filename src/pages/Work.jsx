@@ -47,7 +47,7 @@ function WorkEntry({ item, initiallyOpen }) {
         </h2>
         <button
           type="button"
-          className="work-entry-toggle"
+          className="work-entry-toggle slant-key"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}

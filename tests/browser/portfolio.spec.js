@@ -16,12 +16,12 @@ test('all pages load directly, expose navigation, and keep assets intact', async
       const photos = page.locator('.photo-gallery')
       await expect(photos.locator('.photo-track button')).toHaveCount(7)
       await photos.getByRole('button', { name: 'next photo, 2 of 7' }).click()
-      await expect(photos.locator('img.is-active')).toHaveAttribute('src', '/photos/spain.webp')
+      await expect(photos.locator('img[data-picture="in"]')).toHaveAttribute('src', '/photos/spain.webp')
       await photos.locator('.photo-track button').nth(4).click()
       await expect(photos.locator('.photo-place')).toHaveText('disney')
-      // The picture builds up in squares, then is left whole.
-      await expect(photos.locator('.pixel-flash')).toBeHidden()
-      await expect(photos.locator('img.is-active')).toHaveCSS('clip-path', 'none')
+      // The old picture goes once the new one has faded in over it.
+      await expect(photos.locator('img[data-picture]')).toHaveCount(1)
+      await expect(photos.locator('img[data-picture="in"]')).toHaveCSS('mask-image', 'none')
       await expect(page.locator('.project-pick')).toHaveCount(3)
     }
     await expect(page.locator('h1')).toBeVisible()

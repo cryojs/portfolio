@@ -101,30 +101,13 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 8px 6px 12px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--foreground);
+  padding: 9px 16px 9px 20px;
   font: 600 12px/1 var(--mono);
   letter-spacing: .04em;
   cursor: pointer;
-  transition: background-color .2s, border-color .2s, color .2s;
 }
-.work-entry-toggle svg {
-  color: var(--accent-text);
-  transition: transform .35s var(--ease), color .2s;
-}
-.work-entry:hover .work-entry-toggle,
-.work-entry-toggle:focus-visible {
-  border-color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 10%, transparent);
-}
-.work-entry.is-open .work-entry-toggle {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: #fff;
-}
-.work-entry.is-open .work-entry-toggle svg { color: #fff; transform: rotate(135deg); }
+.work-entry-toggle svg { transition: transform .35s var(--ease); }
+.work-entry.is-open .work-entry-toggle svg { transform: rotate(135deg); }
 .work-entry-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -304,17 +287,8 @@
 .contact-copy-icon {
   display: grid;
   place-items: center;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--accent-text);
-  transition: background-color .2s, border-color .2s;
-}
-.email-copy:is(:hover, :focus-visible) .contact-copy-icon {
-  border-color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 15%, var(--surface));
+  flex: 0 0 52px;
+  height: 40px;
 }
 .copy-status {
   min-height: 20px;

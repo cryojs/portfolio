@@ -35,7 +35,7 @@ export default function Contact({ headingRef }) {
             aria-label={`copy email address: ${profile.email}`}
           >
             <span className="contact-address">{profile.email}</span>
-            <span className="contact-copy-icon">{status === 'copied!' ? <Check size={20} aria-hidden="true" /> : <Copy size={20} aria-hidden="true" />}</span>
+            <span className="contact-copy-icon slant-key">{status === 'copied!' ? <Check size={20} aria-hidden="true" /> : <Copy size={20} aria-hidden="true" />}</span>
           </button>
           <p className="copy-status" role="status">
             {status || 'click to copy'}

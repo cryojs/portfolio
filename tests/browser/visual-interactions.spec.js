@@ -24,7 +24,7 @@ test('project gallery controls live in one bar beneath the media', async ({ page
   await expect(gallery.locator('.gallery-count')).toContainText('03')
 
   // The enlarged view steps through stills with buttons and arrow keys.
-  await gallery.locator('.gallery-image-button').click()
+  await gallery.locator('[data-picture="in"] .gallery-image-button').click()
   const lightbox = page.locator('.gallery-lightbox')
   await expect(lightbox).toBeVisible()
   const before = await lightbox.locator('.gallery-caption').innerText()

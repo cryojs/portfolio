@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import usePixelReveal from './usePixelReveal'
+import usePictureFade from './usePictureFade'
 import './ProjectGallery.css'
 
 function GalleryImage({ src, alt, ...props }) {
@@ -28,10 +28,10 @@ const captionFor = (slide) => slide.caption || (slide.type === 'video' ? 'demo v
 function StepButtons({ onPrevious, onNext, label, className = '' }) {
   return (
     <div className={`gallery-step ${className}`}>
-      <button type="button" className="gallery-step-button" onClick={onPrevious} aria-label={`Previous ${label}`} title="previous (←)">
+      <button type="button" className="gallery-step-button slant-key" onClick={onPrevious} aria-label={`Previous ${label}`} title="previous (←)">
         <ChevronLeft size={18} strokeWidth={2.2} aria-hidden="true" />
       </button>
-      <button type="button" className="gallery-step-button" onClick={onNext} aria-label={`Next ${label}`} title="next (→)">
+      <button type="button" className="gallery-step-button slant-key" onClick={onNext} aria-label={`Next ${label}`} title="next (→)">
         <ChevronRight size={18} strokeWidth={2.2} aria-hidden="true" />
       </button>
     </div>
@@ -45,12 +45,11 @@ export default function ProjectGallery({ media, title }) {
   }, [media])
   // The lightbox only browses stills; videos keep their own native player.
   const stills = useMemo(() => slides.flatMap((slide, index) => (slide.type === 'video' ? [] : [index])), [slides])
-  const [activeIndex, setActiveIndex] = useState(0)
+  const { box, active: activeIndex, previous, show } = usePictureFade()
   const [expanded, setExpanded] = useState(false)
   const videoRef = useRef(null)
   const dialogRef = useRef(null)
   const touchStart = useRef(null)
-  const flash = usePixelReveal(activeIndex, 'video, .gallery-image-button', 14)
   const slide = slides[activeIndex]
   const isVideo = slide?.type === 'video'
   const several = slides.length > 1
@@ -69,12 +68,20 @@ export default function ProjectGallery({ media, title }) {
 
   function goToSlide(index) {
     videoRef.current?.pause()
-    setActiveIndex((index + slides.length) % slides.length)
+    show((index + slides.length) % slides.length)
+  }
+
+  // Fetch the pictures either side ahead of time, so moving on never waits.
+  function loadNeighbours() {
+    for (const step of [-1, 1]) {
+      const item = slides[(activeIndex + step + slides.length) % slides.length]
+      for (const src of item.images?.map((image) => image.src) || [item.poster || item.src]) new Image().src = src
+    }
   }
 
   function stepStill(direction) {
     const position = stills.indexOf(activeIndex)
-    setActiveIndex(stills[(position + direction + stills.length) % stills.length])
+    show(stills[(position + direction + stills.length) % stills.length], false)
   }
 
   function handleKeyDown(event) {
@@ -89,9 +96,10 @@ export default function ProjectGallery({ media, title }) {
   if (!slide) return null
 
   return (
-    <section className="project-gallery" aria-label={`${title} project gallery`} aria-roledescription="carousel" tabIndex={0} onKeyDown={handleKeyDown}>
+    <section className="project-gallery" aria-label={`${title} project gallery`} aria-roledescription="carousel" tabIndex={0} onKeyDown={handleKeyDown} onPointerEnter={loadNeighbours} onFocus={loadNeighbours}>
       <div
         className="gallery-stage"
+        ref={box}
         onTouchStart={(event) => { touchStart.current = isVideo ? null : event.touches[0] }}
         onTouchEnd={(event) => {
           if (!touchStart.current) return
@@ -104,14 +112,21 @@ export default function ProjectGallery({ media, title }) {
         aria-roledescription="slide"
         aria-label={`${activeIndex + 1} of ${slides.length}: ${slide.alt}`}
       >
-        {isVideo ? (
-          <video key={slide.src} ref={videoRef} src={slide.src} poster={slide.poster} controls playsInline preload="metadata" aria-label={`${title} demo video`} />
-        ) : (
-          <button key={slide.src || slide.alt} type="button" className="gallery-image-button" onClick={() => setExpanded(true)} aria-label={`Expand: ${slide.alt}`}>
-            <Still slide={slide} />
-          </button>
-        )}
-        <span ref={flash} className="pixel-flash" aria-hidden="true" />
+        {(previous === null ? [activeIndex] : [previous, activeIndex]).map((index) => {
+          const item = slides[index]
+          const current = index === activeIndex
+          return (
+            <div key={index} className="gallery-slide" data-picture={current ? 'in' : 'out'} inert={!current}>
+              {item.type === 'video' ? (
+                <video ref={current ? videoRef : undefined} src={item.src} poster={item.poster} controls={current} playsInline preload="metadata" aria-label={`${title} demo video`} />
+              ) : (
+                <button type="button" className="gallery-image-button" onClick={() => setExpanded(true)} aria-label={`Expand: ${item.alt}`}>
+                  <Still slide={item} />
+                </button>
+              )}
+            </div>
+          )
+        })}
       </div>
 
       <div className="gallery-controls">
@@ -168,7 +183,7 @@ export default function ProjectGallery({ media, title }) {
                 <StepButtons label={`${title} image`} onPrevious={() => stepStill(-1)} onNext={() => stepStill(1)} />
               </>
             )}
-            <button className="gallery-step-button gallery-close" type="button" onClick={() => setExpanded(false)} aria-label="Close expanded image" autoFocus>
+            <button className="gallery-step-button slant-key gallery-close" type="button" onClick={() => setExpanded(false)} aria-label="Close expanded image" autoFocus>
               <X size={18} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>

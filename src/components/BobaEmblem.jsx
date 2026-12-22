@@ -49,19 +49,13 @@ export default function BobaEmblem({ className = '' }) {
   const renderPearl = (p) => <g key={p.i} className="boba-pearl" pointerEvents="none"
     data-depth={p.z.toFixed(2)}
     transform={`translate(${200+p.x} ${301+p.z*.42+p.y}) scale(${.85+(p.z+53)/350})`}>
-    <circle r={p.radius} fill="#080d28" stroke="#a8b7ff" strokeWidth="1"/>
-    <circle cx="-4.5" cy="-4.5" r="3.3" fill="#c1cbff" opacity=".6"/>
+    <circle r={p.radius} fill="var(--surface)"/>
   </g>
   return <svg viewBox="0 0 400 400" className={`page-emblem emblem-about ${className}`} fill="none">
-    <defs>
-      <linearGradient id={`${id}-tea`} x2="1" y2="1"><stop stopColor="#172ce8"/><stop offset=".45" stopColor="#829bf7"/><stop offset=".52" stopColor="#e4eaff"/><stop offset=".68" stopColor="#263ab7"/><stop offset="1" stopColor="#080f58"/></linearGradient>
-      <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="currentColor"/></pattern>
-      <clipPath id={`${id}-cup`}><path d="M119 143h162l-22 177q-59 25-118 0z"/></clipPath>
-    </defs>
-    <ellipse cx="200" cy="230" rx="173" ry="105" fill={`url(#${id}-dots)`} opacity=".4" transform="rotate(-20 200 230)"/>
-    <path d="M111 137h178l-24 190q-65 29-130 0z" fill="var(--surface)" stroke="currentColor" strokeWidth="5"/>
-    <path d="M120 191q80 23 160 0l-21 129q-59 25-118 0z" fill={`url(#${id}-tea)`}/>
-    <ellipse cx="200" cy="137" rx="89" ry="18" fill="var(--surface)" stroke="currentColor" strokeWidth="4"/>
+    <clipPath id={`${id}-cup`}><path d="M119 143h162l-22 177q-59 25-118 0z"/></clipPath>
+    <path d="M111 137h178l-24 190q-65 29-130 0z" fill="var(--surface)" stroke="currentColor" strokeWidth="7" strokeLinejoin="round"/>
+    <path d="M120 191q80 23 160 0l-21 129q-59 25-118 0z" fill="var(--blue)"/>
+    <ellipse cx="200" cy="137" rx="89" ry="18" fill="var(--surface)" stroke="currentColor" strokeWidth="7"/>
     <g clipPath={`url(#${id}-cup)`}>
       {backPearls.map(renderPearl)}
     </g>
@@ -81,13 +75,11 @@ export default function BobaEmblem({ className = '' }) {
           depth + (event.key === 'ArrowDown' ? 5 : event.key === 'ArrowUp' ? -5 : 0))
       }}>
       <path d={`M${225+position*1.2} ${45+depth*.8}L${200+position} ${295+depth*.42}`} stroke="transparent" strokeWidth="42"/>
-      <path className="straw-body" d={`M${225+position*1.2} ${45+depth*.8}L${200+position} ${295+depth*.42}`} stroke={`url(#${id}-tea)`} strokeWidth={(18+depth*.04)*1.5}/>
-      <path d={`M${219+position*1.2} ${47+depth*.8}L${194+position} ${290+depth*.42}`} stroke="#e4eaff" strokeWidth="4.5" opacity=".8"/>
+      <path className="straw-body" d={`M${225+position*1.2} ${45+depth*.8}L${200+position} ${295+depth*.42}`} stroke="currentColor" strokeWidth={(18+depth*.04)*1.5}/>
     </g>
     <g clipPath={`url(#${id}-cup)`}>
       {frontPearls.map(renderPearl)}
     </g>
-    <path d="M111 137q89 37 178 0M141 169l8 70" stroke="currentColor" strokeWidth="4" pointerEvents="none"/>
-    <path d="M60 82l8 23 23 8-23 8-8 23-8-23-23-8 23-8zM324 234l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="currentColor"/>
+    <path d="M111 137q89 37 178 0" stroke="currentColor" strokeWidth="7" pointerEvents="none"/>
   </svg>
 }

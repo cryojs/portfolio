@@ -1483,7 +1483,7 @@ summary {
 
 .about-page .about-info-card h2 {
   margin: 16px 0 0;
-  color: var(--muted);
+  color: var(--foreground);
   font: 400 clamp(42px, 5vw, 72px)/1.02 var(--display);
 }
 
@@ -2070,16 +2070,8 @@ summary {
   object-fit: cover;
   visibility: hidden;
 }
-.photo-frame img.is-previous { visibility: visible; }
-.photo-frame img.is-active { visibility: visible; z-index: 1; }
-/* The leading edge of a picture building up; see usePixelReveal. */
-.pixel-flash {
-  position: absolute;
-  z-index: 2;
-  visibility: hidden;
-  background: var(--accent-text);
-  pointer-events: none;
-}
+.photo-frame img[data-picture] { visibility: visible; }
+.photo-frame img[data-picture='in'] { z-index: 1; }
 .photo-next {
   position: absolute;
   inset: 0;
@@ -2118,6 +2110,35 @@ summary {
 @media (prefers-reduced-motion: reduce) {
   .slant-track button { transition: none; }
 }
+
+/* Every small control is a key cut like the header's tab: quiet until it is
+   pointed at or on, then blue. */
+.slant-key {
+  border: 0;
+  background: color-mix(in srgb, var(--foreground) 11%, transparent);
+  color: var(--foreground);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 8px 100%);
+  transition: background-color .2s, color .2s;
+}
+:is(.work-entry:hover, .email-copy:is(:hover, :focus-visible)) .slant-key,
+.slant-key:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: var(--blue);
+  color: #fff;
+}
+/* The cut would clip an outline, so focus draws inside. */
+.slant-key:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+
+/* At night a badge keeps its brand's tint but not its glare. */
+.theme-dark .inner-page .link-badge {
+  background: color-mix(in srgb, var(--badge-bg, #d8ddff) 23%, var(--ink));
+  color: color-mix(in srgb, var(--badge-bg, #d8ddff) 45%, #fff);
+}
+.theme-dark .inner-page .link-badge:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--badge-bg, #d8ddff) 38%, var(--ink));
+  color: #fff;
+}
+/* This crest is dark blue, so it needs its white ground. */
+.theme-dark .inner-page .link-badge-company-2 img { background: #fff; }
 
 /* ---------- selected projects ---------- */
 .about-projects { margin-top: 88px; }
@@ -2185,3 +2206,4 @@ summary {
 
 /* Short pages keep the scrollbar's space, so nothing shifts between pages. */
 html { scrollbar-gutter: stable; }
+.about-page .about-boba .page-emblem { color: var(--foreground); opacity: 1; }
