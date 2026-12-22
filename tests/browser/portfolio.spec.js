@@ -337,4 +337,7 @@ test('scrolling on past the end opens the next page, but arriving there does not
   await expect(page).toHaveURL(/\/work$/)
   await expect(page.locator('html')).not.toHaveClass(/is-advancing/)
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  // Having slid in, the page must not fade in a second time.
+  expect(await page.locator('#content').evaluate((el) => el.getAnimations().length)).toBe(0)
+  await expect(page.locator('#content')).toHaveCSS('opacity', '1')
 })

@@ -28,19 +28,32 @@ const pages = {
 
 // Moves on to the next page as if it sat right below this one: the old view
 // slides up and out while the new one follows it in. The header stays put.
-function advance(go) {
+async function advance(link, go) {
+  if (link.dataset.going) return
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!document.startViewTransition || still) return go()
   const root = document.documentElement
   // Momentum left over from the pull shouldn't scroll the page arriving.
   const hold = (event) => event.preventDefault()
   window.addEventListener('wheel', hold, { passive: false })
+  // Let the link fill all the way before anything moves.
+  link.dataset.going = 'true'
+  await Promise.race([
+    Promise.allSettled(
+      link
+        .getAnimations({ subtree: true })
+        .filter((item) => item.effect.pseudoElement === '::before')
+        .map((item) => item.finished),
+    ),
+    new Promise((resolve) => setTimeout(resolve, 400)),
+  ])
+  if (!link.isConnected) return window.removeEventListener('wheel', hold)
   root.classList.add('is-advancing')
   const end = () => {
     window.removeEventListener('wheel', hold)
     root.classList.remove('is-advancing')
   }
-  document.startViewTransition(() => flushSync(go)).finished.then(end, end)
+  document.startViewTransition(() => flushSync(() => go(true))).finished.then(end, end)
 }
 
 export default function App() {
@@ -68,9 +81,10 @@ export default function App() {
   const lastPlacedPath = useRef(route.path)
 
   useEffect(() => {
-    const sync = () => {
+    const sync = (event) => {
       const next = readRoute()
       if (next.path === routeRef.current.path) return
+      next.slid = Boolean(event.detail?.slid)
       next.restoreY = window.history.state?.portfolio?.scrollY
       routeRef.current = next
       setRoute(next)
@@ -169,13 +183,15 @@ export default function App() {
     if (!href?.startsWith('/') || link.target) return
     event.preventDefault()
     if (href === window.location.pathname + window.location.hash) return
-    window.history.replaceState(
-      { ...window.history.state, portfolio: { scrollY: window.scrollY } },
-      '',
-    )
-    window.history.pushState({ portfolio: {} }, '', href)
-    const go = () => window.dispatchEvent(new Event('portfolio:navigate'))
-    if (link.matches('.next-page')) advance(go)
+    const go = (slid = false) => {
+      window.history.replaceState(
+        { ...window.history.state, portfolio: { scrollY: window.scrollY } },
+        '',
+      )
+      window.history.pushState({ portfolio: {} }, '', href)
+      window.dispatchEvent(new CustomEvent('portfolio:navigate', { detail: { slid } }))
+    }
+    if (link.matches('.next-page')) advance(link, go)
     else go()
   }
 
@@ -239,10 +255,10 @@ export default function App() {
         </div>
       </header>
       <GravityGrid page={route.page} light={light} />
-      <main id="content" key={route.page} className={`page page-${route.page}`}>
+      <main id="content" key={route.page} className={`page page-${route.page} ${route.slid ? 'has-slid' : ''}`}>
         <Page headingRef={headingRef} anchor={route.anchor} />
       </main>
-      <footer className="site-footer" key={`footer-${route.page}`}>
+      <footer className={`site-footer ${route.slid ? 'has-slid' : ''}`} key={`footer-${route.page}`}>
         <span className="site-footer-copy">© {new Date().getFullYear()} jason sun</span>
         <span className="site-footer-links">
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer">

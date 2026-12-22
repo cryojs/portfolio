@@ -399,6 +399,8 @@
   transition: transform .3s var(--ease);
 }
 .next-page:is(:hover, :focus-visible) .next-page-tail::before { transform: scaleX(1); }
+.next-page[data-pulling='true'] .next-page-tail::before { transition-duration: .14s; }
+.next-page[data-going] .next-page-tail::before { transform: scaleX(1); transition-duration: .2s; }
 .next-page-chevron { transition: transform .35s var(--ease); }
 .next-page:is(:hover, :focus-visible, [data-pulling='true']) .next-page-chevron { transform: translateX(6px); }
 .next-page > .next-page-silhouette {
@@ -485,12 +487,17 @@
   translate: 0 calc(var(--pull, 0) * -96px);
   transition: translate .22s ease-out;
 }
-.is-advancing :is(.site > .page, .site-footer, .cyber-backdrop) { animation: none; transition: none; }
+/* A page that slid in has made its entrance; it must not fade in as well. */
+.site > :is(.page, .site-footer).has-slid { animation: none; }
+.is-advancing :is(.site > .page, .site-footer) { transition: none; }
 .is-advancing .site-header { view-transition-name: site-header; }
 .is-advancing::view-transition-old(root),
 .is-advancing::view-transition-new(root) {
   mix-blend-mode: normal;
-  animation: .75s cubic-bezier(.3, .1, .15, 1) both;
+  /* Written out: the build turns a nameless shorthand into "none". */
+  animation-duration: .65s;
+  animation-timing-function: cubic-bezier(.3, .1, .15, 1);
+  animation-fill-mode: both;
 }
 .is-advancing::view-transition-old(root) { animation-name: page-leave; }
 .is-advancing::view-transition-new(root) { animation-name: page-arrive; }

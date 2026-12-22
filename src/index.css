@@ -2170,3 +2170,6 @@ summary {
   .project-picks { grid-template-columns: minmax(0, 1fr); }
   .project-pick-media { height: 200px; }
 }
+
+/* Short pages keep the scrollbar's space, so nothing shifts between pages. */
+html { scrollbar-gutter: stable; }

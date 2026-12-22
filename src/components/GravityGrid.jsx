@@ -32,6 +32,10 @@ export default function GravityGrid({ page, light }) {
     if (!g || !e) return undefined
     const rgb = light ? '23, 44, 232' : '120, 140, 255'
     const paper = light ? '#f1f1f4' : '#08090d'
+    // While pages slide past, the grid holds still: redrawing it every frame
+    // would make the slide stutter.
+    const sliding = () => document.documentElement.classList.contains('is-advancing')
+    const arrived = sliding()
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const hover = window.matchMedia('(hover: hover)')
     const star = { x: 0, y: 0, weight: 0, soft: 150, reach: 720 }
@@ -136,7 +140,7 @@ export default function GravityGrid({ page, light }) {
       begun ||= now
       const dt = last ? Math.min(now - last, 40) : 16
       last = now
-      const t = reduced.matches ? 1 : Math.min(1, (now - begun) / SETTLE_MS)
+      const t = reduced.matches || arrived ? 1 : Math.min(1, (now - begun) / SETTLE_MS)
       star.weight = full * (1 - (1 - t) ** 4)
       const ease = 1 - Math.exp(-dt / 90)
       for (const key of ['x', 'y', 'weight']) pointer[key] += (target[key] - pointer[key]) * ease
@@ -151,7 +155,7 @@ export default function GravityGrid({ page, light }) {
       if (!frame) frame = requestAnimationFrame(tick)
     }
     const move = (event) => {
-      if (!hover.matches || reduced.matches || event.pointerType === 'touch') return
+      if (sliding() || !hover.matches || reduced.matches || event.pointerType === 'touch') return
       const box = canvas.getBoundingClientRect()
       const x = event.clientX - box.left
       const y = event.clientY - box.top
@@ -170,7 +174,7 @@ export default function GravityGrid({ page, light }) {
       pointer.y += next - scroll
       target.y += next - scroll
       scroll = next
-      if (pointer.weight > 0.002) wake()
+      if (pointer.weight > 0.002 && !sliding()) wake()
     }
     const resize = () => {
       measure()
