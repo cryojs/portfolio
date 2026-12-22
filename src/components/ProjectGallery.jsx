@@ -131,7 +131,7 @@ export default function ProjectGallery({ media, title }) {
 
       <div className="gallery-controls">
         {several && (
-          <div className="gallery-track slant-track" role="group" aria-label={`${title} slides`}>
+          <div className="gallery-track scale-track" style={{ '--stops': slides.length, '--at': activeIndex }} role="group" aria-label={`${title} slides`}>
             {slides.map((item, index) => (
               <button
                 key={item.src || item.alt}

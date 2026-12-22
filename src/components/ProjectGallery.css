@@ -50,7 +50,7 @@
 /* ---------- controls: a segment track, then caption · count · steps ---------- */
 
 .gallery-controls { min-width: 0; }
-.gallery-track { padding: 0 clamp(12px, 1.8vw, 22px); }
+.gallery-track { margin: 0 clamp(12px, 1.8vw, 22px); }
 
 .gallery-bar,
 .gallery-lightbox-bar {

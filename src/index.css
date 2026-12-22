@@ -1946,7 +1946,7 @@ summary {
 :is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media)::before {
   content: '';
   position: absolute;
-  inset: -8px;
+  inset: -5px;
   pointer-events: none;
   /* A real border, masked down to its corners: borders snap to whole device
      pixels, so every tick is the same weight at any zoom. */
@@ -1970,7 +1970,7 @@ summary {
 :is(.photo-frame, .project-gallery):hover::before,
 .photo-frame:focus-within::before,
 .small-project:hover .small-project-thumb::before,
-.project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -12px; }
+.project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -8px; }
 
 /* Every page's emblem: one solid shape in an orbit, bending the grid. */
 .page-intro h1 > .page-emblem {
@@ -2089,31 +2089,49 @@ summary {
 .photo-place { color: var(--muted); }
 .photo-place::before { content: '# '; }
 
-/* One slanted key per picture, cut like the header's tab. The current one
-   stretches out. */
-.slant-track { display: flex; gap: 2px; }
-.slant-track button {
-  display: grid;
-  flex: 1 1 0;
-  align-items: center;
+/* A scale with one stop per picture, drawn in the same thin lines as the grid
+   and the corner ticks. The marker slides to the current stop. */
+.scale-track {
+  --stop: calc(100% / var(--stops));
+  --rule: color-mix(in srgb, var(--foreground) 34%, transparent);
+  position: relative;
+  display: flex;
   height: 26px;
+}
+.scale-track button {
+  position: relative;
+  flex: 1 1 0;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  transition: flex-grow .35s var(--ease);
 }
-.slant-track button[aria-current] { flex-grow: 2.6; }
-.slant-track span {
-  height: 9px;
-  background: color-mix(in srgb, var(--foreground) 20%, transparent);
-  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 100%, 4px 100%);
-  transition: background-color .2s;
+/* The line, with a tick where each stop begins and one to close the last. */
+.scale-track span {
+  position: absolute;
+  inset: calc(50% - 3px) 0 auto;
+  height: 7px;
+  border-left: 1px solid var(--rule);
+  background: linear-gradient(var(--rule) 0 0) 0 50% / 100% 1px no-repeat;
 }
-.slant-track button:hover span { background: color-mix(in srgb, var(--foreground) 50%, transparent); }
-.slant-track button[aria-current] span { background: var(--accent-text); }
+.scale-track button:last-of-type span { border-right: 1px solid var(--rule); }
+.scale-track button:hover { --rule: var(--foreground); }
+.scale-track::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(var(--stop) * var(--at));
+  width: calc(var(--stop) + 1px);
+  height: 11px;
+  border: solid var(--accent-text);
+  border-width: 0 1px;
+  background: linear-gradient(var(--accent-text) 0 0) 0 50% / 100% 3px no-repeat;
+  pointer-events: none;
+  transition: left .4s var(--ease);
+}
+.scale-track:has(button:last-of-type[aria-current])::after { width: var(--stop); }
 @media (prefers-reduced-motion: reduce) {
-  .slant-track button { transition: none; }
+  .scale-track::after { transition: none; }
 }
 
 /* Every small control is a key cut like the header's tab: quiet until it is

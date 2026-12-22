@@ -57,7 +57,7 @@ export function PhotoGallery({ photos }) {
         />
       </div>
       <div className="photo-bar">
-        <div className="photo-track slant-track" role="group" aria-label="photos">
+        <div className="photo-track scale-track" style={{ '--stops': photos.length, '--at': active }} role="group" aria-label="photos">
           {photos.map((photo, index) => (
             <button
               key={photo.src}
