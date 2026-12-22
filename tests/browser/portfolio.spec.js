@@ -13,10 +13,12 @@ test('all pages load directly, expose navigation, and keep assets intact', async
     await expect(page).toHaveTitle(/jason sun/)
     await expect(page.locator('.page-wipe')).toHaveCount(0)
     if (route === 'about') {
-      const stack = page.locator('.about-portrait .photo-stack')
-      await expect(stack.locator('img')).toHaveAttribute('src', '/photos/selfie-spain.webp')
-      await stack.getByRole('button', { name: /flip to photo/ }).click()
-      await expect(stack.locator('img')).toHaveAttribute('src', '/photos/spain.webp')
+      const photos = page.locator('.photo-gallery')
+      await expect(photos.locator('.photo-track button')).toHaveCount(7)
+      await photos.getByRole('button', { name: 'next photo, 2 of 7' }).click()
+      await expect(photos.locator('img.is-active')).toHaveAttribute('src', '/photos/spain.webp')
+      await photos.locator('.photo-track button').nth(4).click()
+      await expect(photos.locator('.photo-place')).toHaveText('disney')
       await expect(page.locator('.project-pick')).toHaveCount(3)
     }
     await expect(page.locator('h1')).toBeVisible()
@@ -311,4 +313,27 @@ test('old hash links land on their real paths', async ({ page }) => {
   }
   await page.goto('/projects/posty')
   await expect(page.locator('#project-posty h2')).toBeInViewport()
+})
+
+test('scrolling on past the end opens the next page, but arriving there does not', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForTimeout(500)
+  await page.mouse.move(600, 500)
+  // One unbroken scroll that slams into the bottom stays put.
+  for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 400)
+  await page.waitForTimeout(1000)
+  await expect(page.locator('.route-about')).toBeVisible()
+  const link = page.locator('.next-page')
+  await expect(link).toBeInViewport()
+  // A small fresh pull fills the link, then lets go.
+  await page.mouse.wheel(0, 100)
+  await expect(link).toHaveAttribute('data-pulling', 'true')
+  await expect(link).toHaveAttribute('data-pulling', 'false')
+  await expect(page.locator('.route-about')).toBeVisible()
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, 100)
+    await page.waitForTimeout(60)
+  }
+  await expect(page).toHaveURL(/\/work$/)
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(200)
 })

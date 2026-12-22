@@ -22,7 +22,7 @@ export default function NotFound({ headingRef }) {
           ))}
         </ul>
       </section>
-      <NextPage href="/" silhouette="bear">
+      <NextPage href="/" name="about" kicker="go to:" pull={false} silhouette="bear">
         back to the start
       </NextPage>
     </div>

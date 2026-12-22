@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { aboutCopy, photographs } from '../data/editorial'
 import { education, experience, profile, projects } from '../data/portfolio'
-import { LinkBadge, NextPage, PageIntro, PhotoStack, Star } from '../components/Editorial'
+import { LinkBadge, NextPage, PageIntro, PhotoGallery, Star } from '../components/Editorial'
 import BobaEmblem from '../components/BobaEmblem'
 import MusicPreview from '../components/MusicPreview'
 
@@ -33,7 +33,7 @@ export default function About({ headingRef }) {
 
       <div className="about-hero-grid">
         <figure className="about-portrait">
-          <PhotoStack photos={photographs} />
+          <PhotoGallery photos={photographs} />
         </figure>
 
         <section className="about-current about-section" id="currently">
@@ -204,7 +204,7 @@ export default function About({ headingRef }) {
         </div>
       </div>
 
-      <NextPage href="/work" silhouette="bear">
+      <NextPage href="/work" name="work" silhouette="bear">
         learning by doing
       </NextPage>
     </div>

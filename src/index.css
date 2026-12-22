@@ -751,16 +751,6 @@ summary {
 .photo-empty-label {
   z-index: 2;
 }
-@keyframes photo-stack-enter {
-  from {
-    opacity: 0.3;
-    transform: translateX(12px) rotate(3deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) rotate(0deg);
-  }
-}
 .page-intro .star {
   transform: rotate(14deg);
 }
@@ -1920,60 +1910,6 @@ summary {
   .site-footer-links { gap: 14px; }
 }
 
-/* ---------- photo stack: click to flip through ---------- */
-.photo-stack {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  transition: opacity 0.45s ease;
-}
-.photo-stack[data-ready='false'] { opacity: 0; }
-.photo-stack-frame {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-}
-.photo-stack-frame > .photo {
-  height: 100%;
-  border: 0;
-  box-shadow: none;
-  animation: photo-stack-enter 0.6s var(--ease) both;
-}
-
-.photo-stack-control {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: transparent;
-  cursor: pointer;
-}
-.photo-stack-control:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: -5px;
-}
-.photo-stack-count {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  height: 22px;
-  padding: 0 8px;
-  background: #000;
-  color: #fff;
-  font: 500 11px/1 var(--mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
-  pointer-events: none;
-  -webkit-font-smoothing: antialiased;
-  animation: photo-stack-enter 0.6s var(--ease) both;
-}
-.photo-stack-count-text { display: block; }
-.theme-paper .photo-stack-count { background: var(--ink); }
-
 /* Pixel letters run wider than the old serif, so headings step down a size. */
 .page-intro h1 { font-size: clamp(44px, 7vw, 100px); line-height: .95; }
 .theme-dark .page-intro h1 em { color: var(--accent-text); }
@@ -2003,30 +1939,29 @@ summary {
 
 /* One frame for every picture: a thin line with drafting ticks just outside
    its corners. */
-:is(.photo-stack, .project-gallery, .small-project-thumb, .project-pick-media) {
+:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media) {
   --tick: color-mix(in srgb, var(--foreground) 62%, transparent);
   position: relative;
   border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
 }
-:is(.photo-stack, .project-gallery, .small-project-thumb, .project-pick-media)::before {
+:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media)::before {
   content: '';
   position: absolute;
-  inset: -7px;
+  inset: -8px;
   pointer-events: none;
-  background:
-    linear-gradient(var(--tick) 0 0) 0 0 / 13px 1px,
-    linear-gradient(var(--tick) 0 0) 0 0 / 1px 13px,
-    linear-gradient(var(--tick) 0 0) 100% 0 / 13px 1px,
-    linear-gradient(var(--tick) 0 0) 100% 0 / 1px 13px,
-    linear-gradient(var(--tick) 0 0) 0 100% / 13px 1px,
-    linear-gradient(var(--tick) 0 0) 0 100% / 1px 13px,
-    linear-gradient(var(--tick) 0 0) 100% 100% / 13px 1px,
-    linear-gradient(var(--tick) 0 0) 100% 100% / 1px 13px;
-  background-repeat: no-repeat;
+  /* A real border, masked down to its corners: borders snap to whole device
+     pixels, so every tick is the same weight at any zoom. */
+  border: 1px solid var(--tick);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 14px 14px,
+    linear-gradient(#000 0 0) 100% 0 / 14px 14px,
+    linear-gradient(#000 0 0) 0 100% / 14px 14px,
+    linear-gradient(#000 0 0) 100% 100% / 14px 14px;
+  mask-repeat: no-repeat;
   transition: inset .25s var(--ease);
 }
 .project-pick:is(:hover, :focus-visible) .project-pick-media { --tick: var(--accent-text); }
-.project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -11px; }
+.project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -12px; }
 
 /* ---------- the opening page: the star, and the grid it bends ---------- */
 .about-page .page-intro {
@@ -2078,6 +2013,53 @@ summary {
 .about-page .about-portrait .photo { height: 100%; border: 0; box-shadow: none; }
 
 .education-coop { white-space: nowrap; }
+
+/* ---------- photos ---------- */
+.photo-frame { aspect-ratio: 1; }
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+.photo-frame img.is-previous { visibility: visible; }
+.photo-frame img.is-active { visibility: visible; z-index: 1; }
+.photo-frame img[data-entering='true'] { animation: photo-wipe .6s cubic-bezier(.65, 0, .2, 1); }
+.photo-frame[data-back='true'] img[data-entering='true'] { animation-name: photo-wipe-back; }
+@keyframes photo-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes photo-wipe-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.photo-next {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+}
+.photo-next:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -6px; }
+.photo-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.photo-track { display: flex; flex: 1; gap: 4px; }
+.photo-track button {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+}
+.photo-track span {
+  height: 3px;
+  background: color-mix(in srgb, var(--blue) 45%, transparent);
+  transition: background-color .2s;
+}
+.photo-track button:hover span { background: var(--accent-text); }
+.photo-track button[aria-current] span { background: var(--foreground); }
+.photo-place { min-width: 8ch; color: var(--muted); font: 13px/1 var(--mono); text-align: right; }
 
 /* ---------- selected projects ---------- */
 .about-projects { margin-top: 88px; }

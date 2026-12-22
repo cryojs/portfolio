@@ -367,34 +367,56 @@
 /* ---------- hand-off to the next chapter ---------- */
 
 .next-page {
+  --pull: 0;
   position: relative;
-  display: block;
-  margin-top: clamp(88px, 10vw, 120px);
-  padding: 26px 210px 24px 0;
+  display: grid;
+  justify-items: start;
+  margin-top: clamp(96px, 11vw, 140px);
+  padding: 0 230px 34px 0;
   color: var(--foreground);
-  font: 400 clamp(36px, 4.5vw, 65px)/1.1 var(--display);
+}
+.next-page-kicker { font: 600 clamp(18px, 1.7vw, 22px)/1.4 var(--mono); }
+/* The same slanted tab that marks the current page in the header. */
+.next-page-tail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 10px 58px 16px 44px;
+  background: var(--blue);
+  color: #fff;
+  font: 400 clamp(38px, 4.6vw, 64px)/1.1 var(--display);
   letter-spacing: -.035em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 26px 100%);
+  isolation: isolate;
 }
-.next-page > span:first-child { position: relative; z-index: 2; }
-.next-page-tail { white-space: nowrap; }
-.next-page-chevron {
-  display: inline-block;
-  margin-left: 10px;
-  vertical-align: middle;
-  color: var(--accent-text);
-  transition: transform .35s var(--ease);
+.next-page-tail::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #5468ff;
+  transform: scaleX(var(--pull));
+  transform-origin: left;
+  transition: transform .3s var(--ease);
 }
-.next-page:is(:hover, :focus-visible) .next-page-chevron { transform: translateX(6px); }
+.next-page:is(:hover, :focus-visible) .next-page-tail::before { transform: scaleX(1); }
+.next-page-chevron { transition: transform .35s var(--ease); }
+.next-page:is(:hover, :focus-visible, [data-pulling='true']) .next-page-chevron { transform: translateX(6px); }
+.next-page-line { margin-top: 20px; font-size: 18px; line-height: 1.5; }
+.next-page-hint { margin-top: 4px; color: var(--muted); font: 13px/1.6 var(--mono); }
 .next-page > .next-page-silhouette {
   position: absolute;
   right: 22px;
-  bottom: -2px;
-  z-index: 1;
+  bottom: 14px;
   width: 190px;
   height: 190px;
   color: var(--blue);
   pointer-events: none;
-  transition: transform .55s var(--ease);
+  transform: translateY(calc(var(--pull) * -22px));
+  transition: transform .4s var(--ease);
 }
 .next-page:is(:hover, :focus-visible) > .next-page-silhouette {
   transform: translate(-8px, -8px) rotate(-5deg);
@@ -423,12 +445,8 @@
 
 @media (max-width: 760px) {
   .project-spreads { gap: 64px; }
-  .next-page {
-    margin-top: 72px;
-    padding: 20px 115px 20px 0;
-    font-size: clamp(30px, 8vw, 40px);
-  }
-  .next-page > .next-page-silhouette { width: 115px; height: 115px; right: 0; }
+  .next-page { margin-top: 80px; padding: 0 0 28px; }
+  .next-page > .next-page-silhouette { width: 104px; height: 104px; right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -439,6 +457,7 @@
   .contact-profile,
   .contact-profile > svg,
   .next-page-chevron,
+  .next-page-tail::before,
   .next-page > .next-page-silhouette { transition: none; }
 }
 

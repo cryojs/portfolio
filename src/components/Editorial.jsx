@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronsRight, Globe, Lightbulb } from 'lucide-react'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons'
 import Silhouette from './Silhouette'
@@ -31,99 +31,49 @@ export function Star({ className = '', brand = false, ...props }) {
   )
 }
 
-export function Photo({ photo, className = '', loading = 'lazy', onSettle }) {
-  const [failed, setFailed] = useState(false)
-  const hasPhoto = photo.src && !failed
-  // A placeholder has nothing to wait for.
-  useEffect(() => {
-    if (!photo.src) onSettle?.()
-  }, [photo.src, onSettle])
+// Every photo stays mounted, so moving to one wipes it over the last instead of
+// swapping the image out. Click the photo for the next, or pick a segment.
+export function PhotoGallery({ photos }) {
+  const [{ active, previous }, setView] = useState({ active: 0, previous: null })
+  const show = (index) =>
+    setView((view) => (index === view.active ? view : { active: index, previous: view.active }))
+  const next = (active + 1) % photos.length
   return (
-    <figure
-      className={`photo ${hasPhoto ? 'has-photo' : 'photo-placeholder'} ${className}`}
-    >
-      {hasPhoto ? (
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          style={{ objectPosition: photo.position }}
-          onLoad={onSettle}
-          onError={() => {
-            setFailed(true)
-            onSettle?.()
-          }}
-          loading={loading}
-          decoding="async"
-        />
-      ) : (
-        <div
-          className="photo-empty"
-          role="img"
-          aria-label={`${photo.alt} · photograph to come`}
-        >
-          <span className="photo-cross">+</span>
-          <span className="photo-empty-label">
-            photo
-            <br />
-            coming soon
-          </span>
-        </div>
-      )}
-    </figure>
-  )
-}
-
-export function PhotoStack({ photos, className = '' }) {
-  const [activeIndex, setActiveIndex] = useState(0)
-  // Hidden until the first photograph arrives, so empty frames never flash.
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    if (!photos?.length) return undefined
-
-    const preloadedImages = photos
-      .filter((photo) => photo?.src)
-      .map((photo) => {
-        const image = new Image()
-        image.decoding = 'async'
-        image.src = photo.src
-        return image
-      })
-
-    return () => {
-      preloadedImages.forEach((image) => {
-        image.onload = null
-        image.onerror = null
-      })
-    }
-  }, [photos])
-
-  if (!photos?.length) return null
-
-  const photo = photos[activeIndex]
-  const nextIndex = (activeIndex + 1) % photos.length
-
-  return (
-    <div className={`photo-stack ${className}`} data-photo-index={activeIndex} data-ready={ready}>
-      <div className="photo-stack-frame">
-        <Photo key={photo.src} photo={photo} loading="eager" onSettle={() => setReady(true)} />
-        {photos.length > 1 && (
-          <button
-            className="photo-stack-control"
-            type="button"
-            onClick={(event) => {
-              setActiveIndex(nextIndex)
-              // Pointer clicks should release :focus-within so the scene can
-              // leave its hover state when the pointer exits the photograph.
-              if (event.detail > 0) event.currentTarget.blur()
-            }}
-            aria-label={`flip to photo ${nextIndex + 1} of ${photos.length}`}
+    <div className="photo-gallery">
+      <div className="photo-frame" data-back={previous !== null && active < previous && active !== 0}>
+        {photos.map((photo, index) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={index === active ? photo.alt : ''}
+            className={index === active ? 'is-active' : index === previous ? 'is-previous' : undefined}
+            data-entering={index === active && previous !== null}
+            style={{ objectPosition: photo.position }}
+            decoding="async"
           />
-        )}
-        {photos.length > 1 && (
-          <span key={`counter-${photo.src}`} className="photo-stack-count" aria-live="polite" aria-atomic="true">
-            <span className="photo-stack-count-text">{activeIndex + 1}/{photos.length}</span>
-          </span>
-        )}
+        ))}
+        <button
+          type="button"
+          className="photo-next"
+          onClick={() => show(next)}
+          aria-label={`next photo, ${next + 1} of ${photos.length}`}
+        />
+      </div>
+      <div className="photo-bar">
+        <div className="photo-track" role="group" aria-label="photos">
+          {photos.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => show(index)}
+              aria-label={`photo ${index + 1}: ${photo.alt}`}
+              aria-current={index === active ? 'true' : undefined}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <span className="photo-place" aria-live="polite">{photos[active].place}</span>
       </div>
     </div>
   )
@@ -206,20 +156,92 @@ export function PageIntro({ children, headingRef, lines }) {
   )
 }
 
-// The closing hand-off to the next chapter. The chevron is bound to the last
-// word so it can never wrap onto a line of its own.
-export function NextPage({ href, children, silhouette }) {
-  const words = children.split(' ')
-  const last = words.pop()
+const PULL_WHEEL = 520
+const PULL_TOUCH = 150
+
+// Scrolling on past the end of the page fills the link, then follows it. The
+// scroll that arrives at the bottom never counts: it takes a fresh one.
+function usePull(ref, enabled) {
+  useEffect(() => {
+    const link = ref.current
+    if (!enabled || !link) return undefined
+    let amount = 0
+    let armed = false
+    let done = false
+    let lastWheel = performance.now()
+    let touchY = null
+    let idle = 0
+    const atEnd = () =>
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    const set = (value) => {
+      amount = Math.max(0, Math.min(1, value))
+      link.style.setProperty('--pull', amount)
+      link.dataset.pulling = amount > 0
+    }
+    const release = () => {
+      armed = false
+      if (amount) set(0)
+    }
+    const go = () => {
+      if (done) return
+      done = true
+      link.click()
+    }
+    const wheel = (event) => {
+      if (event.ctrlKey || done) return
+      const gap = event.timeStamp - lastWheel
+      lastWheel = event.timeStamp
+      if (event.deltaY <= 0 || !atEnd()) return release()
+      if (!armed && gap < 180) return
+      armed = true
+      const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY
+      set(amount + Math.min(delta, 120) / PULL_WHEEL)
+      clearTimeout(idle)
+      if (amount >= 1) go()
+      else idle = setTimeout(release, 700)
+    }
+    const touchStart = (event) => {
+      touchY = event.touches.length === 1 && atEnd() ? event.touches[0].clientY : null
+    }
+    const touchMove = (event) => {
+      if (touchY !== null) set((touchY - event.touches[0].clientY) / PULL_TOUCH)
+    }
+    const touchEnd = () => {
+      if (touchY === null) return
+      touchY = null
+      if (amount >= 1) go()
+      else release()
+    }
+    const options = { passive: true }
+    window.addEventListener('wheel', wheel, options)
+    window.addEventListener('touchstart', touchStart, options)
+    window.addEventListener('touchmove', touchMove, options)
+    window.addEventListener('touchend', touchEnd, options)
+    window.addEventListener('touchcancel', release, options)
+    return () => {
+      clearTimeout(idle)
+      window.removeEventListener('wheel', wheel)
+      window.removeEventListener('touchstart', touchStart)
+      window.removeEventListener('touchmove', touchMove)
+      window.removeEventListener('touchend', touchEnd)
+      window.removeEventListener('touchcancel', release)
+    }
+  }, [ref, enabled])
+}
+
+// The way on to the next page: where it goes, a line about it, and a pull.
+export function NextPage({ href, name, children, silhouette, kicker = 'next page:', pull = true }) {
+  const ref = useRef(null)
+  usePull(ref, pull)
   return (
-    <a className="next-page" href={href}>
-      <span>
-        {words.join(' ')}{' '}
-        <span className="next-page-tail">
-          {last}
-          <ChevronsRight className="next-page-chevron" aria-hidden="true" size={22} strokeWidth={1.8} />
-        </span>
+    <a className="next-page" href={href} ref={ref}>
+      <span className="next-page-kicker">{kicker}</span>
+      <span className="next-page-tail">
+        {name}
+        <ChevronsRight className="next-page-chevron" aria-hidden="true" size={34} strokeWidth={2} />
       </span>
+      <span className="next-page-line">{children}</span>
+      {pull && <span className="next-page-hint" aria-hidden="true">click, or keep scrolling</span>}
       <Silhouette kind={silhouette} className="next-page-silhouette" />
     </a>
   )
