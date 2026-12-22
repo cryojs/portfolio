@@ -71,7 +71,7 @@ export default function Projects({ headingRef }) {
       <div className="project-spreads">
         {projects.map((item) => (
           <article id={`project-${item.id}`} className={`project-spread project-${item.id}`} key={item.id}>
-            <div className="project-info inner-rule">
+            <div className="project-info">
               <p className="project-meta">
                 <span className="project-dates">{item.dates}</span>
               </p>

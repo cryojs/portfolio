@@ -241,8 +241,6 @@
    thumbnail beside the copy instead of a full gallery spread. */
 .small-projects {
   margin-top: clamp(96px, 11vw, 160px);
-  padding-top: 24px;
-  border-top: 1px solid var(--hairline);
 }
 .small-project-list {
   display: grid;
@@ -385,6 +383,7 @@
   font: 400 clamp(36px, 4.5vw, 65px)/1.1 var(--display);
   letter-spacing: -.035em;
 }
+.projects-page .next-page { border-top: 0; }
 .next-page > span:first-child { position: relative; z-index: 2; }
 .next-page-tail { white-space: nowrap; }
 .next-page-chevron {
