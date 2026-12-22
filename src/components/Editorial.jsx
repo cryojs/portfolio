@@ -104,14 +104,6 @@ export function PhotoStack({ photos, className = '' }) {
 
   return (
     <div className={`photo-stack ${className}`} data-photo-index={activeIndex} data-ready={ready}>
-      <span
-        className="photo-stack-layer photo-stack-layer-back"
-        aria-hidden="true"
-      />
-      <span
-        className="photo-stack-layer photo-stack-layer-front"
-        aria-hidden="true"
-      />
       <div className="photo-stack-frame">
         <Photo key={photo.src} photo={photo} loading="eager" onSettle={() => setReady(true)} />
         {photos.length > 1 && (

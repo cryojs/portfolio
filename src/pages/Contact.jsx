@@ -27,7 +27,7 @@ export default function Contact({ headingRef }) {
         <PageEmblem kind="contact" />
       </PageIntro>
       <div className="contact-bottom">
-        <div className="contact-email inner-rule">
+        <div className="contact-email">
           <span className="section-kicker">drop me a line:</span>
           <button
             className="email-copy"
@@ -41,7 +41,7 @@ export default function Contact({ headingRef }) {
             {status || 'click to copy'}
           </p>
         </div>
-        <nav className="contact-socials inner-rule" aria-label="Social profiles">
+        <nav className="contact-socials" aria-label="Social profiles">
           <span className="section-kicker">elsewhere:</span>
           <a className="contact-profile" href={profile.links.github} target="_blank" rel="noreferrer"><BrandMark brand="github" /><span><span className="contact-profile-name">GitHub</span><span className="contact-profile-detail">@CryoJS</span></span><ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
           <a className="contact-profile" href={profile.links.linkedin} target="_blank" rel="noreferrer"><BrandMark brand="linkedin" /><span><span className="contact-profile-name">LinkedIn</span><span className="contact-profile-detail">let’s connect</span></span><ArrowUpRight size={20} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>

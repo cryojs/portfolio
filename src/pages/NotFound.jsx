@@ -9,7 +9,7 @@ export default function NotFound({ headingRef }) {
         <br />
         <em>orbit</em>
       </PageIntro>
-      <section className="notfound-body inner-rule">
+      <section className="notfound-body">
         <span className="section-kicker">nothing here:</span>
         <p>
           the page at <code>{window.location.pathname}</code> doesn’t exist, or it moved.

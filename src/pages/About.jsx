@@ -196,7 +196,10 @@ export default function About({ headingRef }) {
           <h2>{education.school}</h2>
         </section>
         <div className="education-details">
-          <p className="education-degree">{education.degree}</p>
+          <p className="education-degree">
+            {education.degree.split(', ')[0]},{' '}
+            <span className="education-coop">{education.degree.split(', ')[1]}</span>
+          </p>
           <p className="education-dates">expected 2030</p>
         </div>
       </div>

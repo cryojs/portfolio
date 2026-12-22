@@ -1,6 +1,5 @@
 /* Banners sit on a sheet just off the page colour (a touch lighter in dark
-   mode, a touch darker in light mode), framed by a hairline and the site's
-   blue offset shadow. Controls use the same blue everywhere. */
+   mode, a touch darker in light mode), in the frame every picture shares. Controls use the same blue everywhere. */
 .project-spread {
   --gallery-base: #0e1018;
   --gallery-accent: var(--blue);
@@ -15,8 +14,6 @@
   isolation: isolate;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  overflow: hidden;
-  border: 1px solid var(--project-divider);
   background: var(--gallery-base);
   color: var(--foreground);
 }

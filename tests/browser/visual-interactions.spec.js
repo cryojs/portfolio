@@ -149,3 +149,18 @@ test('the grid bends toward the star and follows the pointer', async ({ page }) 
   await page.waitForTimeout(300)
   expect(await read()).toBe(still)
 })
+
+test('the header border slides under the header without redrawing', async ({ page }) => {
+  await page.goto('/projects')
+  await page.waitForTimeout(1500)
+  const edge = page.locator('.header-edge')
+  const before = await edge.evaluate((canvas) => canvas.toDataURL())
+  const top = (await edge.boundingBox()).y
+  const header = await page.locator('.site-header').boundingBox()
+  expect(top).toBeCloseTo(header.y + header.height, 0)
+  await page.evaluate(() => window.scrollTo(0, 30))
+  await page.waitForTimeout(200)
+  expect((await edge.boundingBox()).y).toBeCloseTo(top - 30, 0)
+  expect((await page.locator('.header-rule').boundingBox()).y).toBeCloseTo(top, 0)
+  expect(await edge.evaluate((canvas) => canvas.toDataURL())).toBe(before)
+})

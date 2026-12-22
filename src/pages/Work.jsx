@@ -17,7 +17,7 @@ function WorkEntry({ item, initiallyOpen }) {
     // for keyboard and screen readers. Links and text selection are left alone.
     <article
       id={`work-${item.id}`}
-      className={`work-entry inner-rule${open ? ' is-open' : ''}`}
+      className={`work-entry${open ? ' is-open' : ''}`}
       onClick={(event) => {
         if (event.target.closest('a, button') || String(window.getSelection())) return
         toggle()

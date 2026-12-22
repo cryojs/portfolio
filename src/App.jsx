@@ -44,14 +44,6 @@ export default function App() {
     document.documentElement.style.colorScheme =
       theme === 'light' ? 'light' : 'dark'
   }, [theme])
-  // At the top the grid draws the header's border; once scrolled it needs its own.
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 4)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
   const headingRef = useRef(null)
   const navRef = useRef(null)
   const routeRef = useRef(route)
@@ -178,7 +170,7 @@ export default function App() {
       <a className="skip-link" href="#content">
         skip to content
       </a>
-      <header className="site-header" data-scrolled={scrolled}>
+      <header className="site-header">
         <a href="/" className="wordmark" aria-label="Jason Sun · home">
           <Star brand />
           <span>jason sun</span>
