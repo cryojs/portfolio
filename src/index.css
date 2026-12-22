@@ -711,16 +711,19 @@ summary {
    that bends; below it the same lines carry on as plain CSS. */
 .site {
   --cell: 48px;
-  --grid-line: rgb(120 140 255 / .075);
+  /* Ten cells a side as one image. The same lines as repeating gradients were
+     slow enough to paint that a fast scroll outran them. */
+  --grid-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cpath stroke='rgb(120 140 255)' stroke-opacity='.075' d='M0.5 0V480M0 0.5H480M48.5 0V480M0 48.5H480M96.5 0V480M0 96.5H480M144.5 0V480M0 144.5H480M192.5 0V480M0 192.5H480M240.5 0V480M0 240.5H480M288.5 0V480M0 288.5H480M336.5 0V480M0 336.5H480M384.5 0V480M0 384.5H480M432.5 0V480M0 432.5H480'/%3E%3C/svg%3E");
 }
-.site.theme-paper { --grid-line: rgb(23 44 232 / .085); }
+.site.theme-paper {
+  --grid-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cpath stroke='rgb(23 44 232)' stroke-opacity='.085' d='M0.5 0V480M0 0.5H480M48.5 0V480M0 48.5H480M96.5 0V480M0 96.5H480M144.5 0V480M0 144.5H480M192.5 0V480M0 192.5H480M240.5 0V480M0 240.5H480M288.5 0V480M0 288.5H480M336.5 0V480M0 336.5H480M384.5 0V480M0 384.5H480M432.5 0V480M0 432.5H480'/%3E%3C/svg%3E");
+}
 .cyber-backdrop::after {
   content: '';
   position: absolute;
   inset: 768px 0 0;
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) center top / var(--cell) var(--cell),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center top / var(--cell) var(--cell);
+  /* Centred on a cell, like the canvas above. */
+  background: var(--grid-sheet) calc(50% + 216px) 0 / 480px 480px;
 }
 .gravity-grid {
   position: absolute;
@@ -845,13 +848,15 @@ summary {
   color: var(--blue);
 }
 
-/* Content settles into focus while persistent navigation stays still. */
+/* Content settles into focus while persistent navigation stays still. These
+   must not fill forwards: a held filter or opacity keeps the whole page in
+   one huge layer, which shows blank for a moment on a fast scroll. */
 .page,
 .site-footer {
-  animation: content-focus 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: content-focus 900ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 .cyber-backdrop {
-  animation: backdrop-arrive 1100ms ease-out both;
+  animation: backdrop-arrive 1100ms ease-out backwards;
 }
 @keyframes content-focus {
   from {

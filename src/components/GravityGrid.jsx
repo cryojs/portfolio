@@ -47,6 +47,9 @@ export default function GravityGrid({ page, light }) {
     let begun = 0
     let last = 0
     let scroll = Math.max(0, window.scrollY)
+    // Out of sight the grid isn't redrawn, only once it is back.
+    let stale = false
+    const inSight = () => scroll < HEIGHT
 
     const measure = () => {
       const box = canvas.getBoundingClientRect()
@@ -144,7 +147,8 @@ export default function GravityGrid({ page, light }) {
       star.weight = full * (1 - (1 - t) ** 4)
       const ease = 1 - Math.exp(-dt / 90)
       for (const key of ['x', 'y', 'weight']) pointer[key] += (target[key] - pointer[key]) * ease
-      draw()
+      stale = !inSight()
+      if (!stale) draw()
       const moving =
         Math.abs(target.x - pointer.x) + Math.abs(target.y - pointer.y) > 0.3 ||
         Math.abs(target.weight - pointer.weight) > 0.002
@@ -174,7 +178,7 @@ export default function GravityGrid({ page, light }) {
       pointer.y += next - scroll
       target.y += next - scroll
       scroll = next
-      if (pointer.weight > 0.002 && !sliding()) wake()
+      if (inSight() && (stale || pointer.weight > 0.002) && !sliding()) wake()
     }
     const resize = () => {
       measure()
