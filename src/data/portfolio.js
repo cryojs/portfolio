@@ -76,7 +76,7 @@ export const projects = [
     dates: 'Nov. 2026',
     context: { icon: 'trophy', prefix: '1st at', label: 'Terminal X26', href: 'https://events.cantutor.ai/results' },
     description: 'A voice-controlled delivery robot that maps a building with lidar and drives itself to any room, with a live 3D control room in the browser.',
-    role: { team: 'team of 8', part: 'I wrote the ROS 2 bridge to the motor controller and built the 3D control room.' },
+    role: { size: 8, part: 'I wrote the ROS 2 bridge to the motor controller and built the 3D control room.' },
     tech: ['ROS 2', 'Python', 'React', 'TypeScript', 'Three.js', 'VoiceOS'],
     github: 'https://github.com/CryoJS/posty',
     live: 'https://postybot.app/',
@@ -143,7 +143,7 @@ export const projects = [
     // Optional: where or why a project was made, shown beside its dates.
     context: { prefix: 'Browserbase finalist at', label: 'Hack the North 2026', href: 'https://hackthenorth.com/' },
     description: 'An AI-powered QA control room that tests live websites, surfaces UX friction, verifies fixes, and creates pull requests.',
-    role: { team: 'team of 4', part: 'I led the React control room and built the scan flow and live path view.' },
+    role: { size: 4, part: 'I led the React control room and built the scan flow and live path view.' },
     tech: ['React', 'TypeScript', 'Browserbase', 'OpenAI API', 'React Flow'],
     github: 'https://github.com/CryoJS/friction',
     live: 'https://friction-d95.pages.dev/',

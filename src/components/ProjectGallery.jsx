@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import usePixelReveal from './usePixelReveal'
 import './ProjectGallery.css'
 
 function GalleryImage({ src, alt, ...props }) {
@@ -49,6 +50,7 @@ export default function ProjectGallery({ media, title }) {
   const videoRef = useRef(null)
   const dialogRef = useRef(null)
   const touchStart = useRef(null)
+  const flash = usePixelReveal(activeIndex, 'video, .gallery-image-button', 14)
   const slide = slides[activeIndex]
   const isVideo = slide?.type === 'video'
   const several = slides.length > 1
@@ -109,11 +111,12 @@ export default function ProjectGallery({ media, title }) {
             <Still slide={slide} />
           </button>
         )}
+        <span ref={flash} className="pixel-flash" aria-hidden="true" />
       </div>
 
       <div className="gallery-controls">
         {several && (
-          <div className="gallery-track" role="group" aria-label={`${title} slides`}>
+          <div className="gallery-track slant-track" role="group" aria-label={`${title} slides`}>
             {slides.map((item, index) => (
               <button
                 key={item.src || item.alt}

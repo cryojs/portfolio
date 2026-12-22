@@ -1,0 +1,26 @@
+.site {
+  --py-str: #8fdcb4;
+  --py-num: #f2b880;
+  --py-op: #8593ff;
+}
+.site.theme-paper {
+  --py-str: #0a7048;
+  --py-num: #9a4a06;
+  --py-op: var(--blue);
+}
+.py {
+  color: var(--foreground);
+  font: 13px/1.8 var(--mono);
+  font-variant-ligatures: none;
+}
+.py i { font-style: normal; }
+.py-op { color: var(--py-op); }
+.py-str { color: var(--py-str); }
+.py-num { color: var(--py-num); }
+.py-item { white-space: nowrap; }
+.py-line { display: block; }
+.py-comment { display: block; padding-left: 2ch; color: var(--muted); text-indent: -2ch; }
+.py-comment::before { content: '# '; }
+/* Wrapped lines hang four spaces in, like the real thing. */
+p.py { margin-top: 18px; padding-left: 4ch; text-indent: -4ch; }
+p.py > .py-comment { margin-left: -4ch; text-indent: -2ch; }

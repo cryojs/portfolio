@@ -19,6 +19,9 @@ test('all pages load directly, expose navigation, and keep assets intact', async
       await expect(photos.locator('img.is-active')).toHaveAttribute('src', '/photos/spain.webp')
       await photos.locator('.photo-track button').nth(4).click()
       await expect(photos.locator('.photo-place')).toHaveText('disney')
+      // The picture builds up in squares, then is left whole.
+      await expect(photos.locator('.pixel-flash')).toBeHidden()
+      await expect(photos.locator('img.is-active')).toHaveCSS('clip-path', 'none')
       await expect(page.locator('.project-pick')).toHaveCount(3)
     }
     await expect(page.locator('h1')).toBeVisible()

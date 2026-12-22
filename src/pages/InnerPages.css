@@ -209,17 +209,6 @@
   font-size: var(--about-copy-size);
   line-height: 1.7;
 }
-.project-tech {
-  margin-top: 18px;
-  color: var(--muted);
-  font: 13px/1.8 var(--mono);
-}
-.project-tech-label {
-  margin-right: 12px;
-  color: var(--foreground);
-  font-weight: 600;
-}
-.project-tech-label::after { content: ':'; }
 .project-links {
   display: flex;
   flex-wrap: wrap;
@@ -274,7 +263,7 @@
   color: var(--muted);
   line-height: 1.7;
 }
-.small-project-info .project-tech { margin-top: 12px; }
+.small-project-info .py { margin-top: 12px; }
 .small-project-info .project-links { margin-top: 16px; }
 
 @media (max-width: 640px) {
@@ -333,6 +322,7 @@
   color: var(--muted);
   font: 12px/1.6 var(--mono);
 }
+.copy-status::before { content: '# '; }
 .contact-socials {
   display: grid;
   margin: 0;

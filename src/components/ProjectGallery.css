@@ -49,29 +49,7 @@
 /* ---------- controls: a segment track, then caption · count · steps ---------- */
 
 .gallery-controls { min-width: 0; }
-.gallery-track {
-  display: flex;
-  gap: 4px;
-  padding: 0 clamp(12px, 1.8vw, 22px);
-}
-.gallery-track button {
-  flex: 1 1 0;
-  display: grid;
-  align-items: center;
-  height: 14px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.gallery-track button > span {
-  display: block;
-  height: 3px;
-  background: var(--gallery-muted);
-  transition: background-color .2s, height .2s var(--ease);
-}
-.gallery-track button:hover > span { height: 5px; background: color-mix(in srgb, var(--gallery-accent) 70%, transparent); }
-.gallery-track button[aria-current] > span { height: 5px; background: var(--gallery-accent); }
+.gallery-track { padding: 0 clamp(12px, 1.8vw, 22px); }
 
 .gallery-bar,
 .gallery-lightbox-bar {
@@ -151,7 +129,6 @@
 .gallery-close { margin-left: 6px; }
 
 @media (max-width: 600px) {
-  .gallery-track { gap: 3px; }
   .gallery-bar { gap: 10px; }
   .gallery-caption {
     display: -webkit-box;

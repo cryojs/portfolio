@@ -2072,10 +2072,14 @@ summary {
 }
 .photo-frame img.is-previous { visibility: visible; }
 .photo-frame img.is-active { visibility: visible; z-index: 1; }
-.photo-frame img[data-entering='true'] { animation: photo-wipe .6s cubic-bezier(.65, 0, .2, 1); }
-.photo-frame[data-back='true'] img[data-entering='true'] { animation-name: photo-wipe-back; }
-@keyframes photo-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes photo-wipe-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* The leading edge of a picture building up; see usePixelReveal. */
+.pixel-flash {
+  position: absolute;
+  z-index: 2;
+  visibility: hidden;
+  background: var(--accent-text);
+  pointer-events: none;
+}
 .photo-next {
   position: absolute;
   inset: 0;
@@ -2083,29 +2087,37 @@ summary {
   background: transparent;
 }
 .photo-next:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -6px; }
-.photo-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 18px;
-}
-.photo-track { display: flex; flex: 1; gap: 4px; }
-.photo-track button {
+.photo-bar { margin-top: 16px; }
+.photo-line { display: flex; align-items: baseline; gap: 2ch; margin-top: 6px; font: 13px/1.6 var(--mono); }
+.photo-place { color: var(--muted); }
+.photo-place::before { content: '# '; }
+
+/* One slanted key per picture, cut like the header's tab. The current one
+   stretches out. */
+.slant-track { display: flex; gap: 2px; }
+.slant-track button {
   display: grid;
-  flex: 1;
+  flex: 1 1 0;
   align-items: center;
-  height: 24px;
+  height: 26px;
   padding: 0;
+  border: 0;
   background: transparent;
+  cursor: pointer;
+  transition: flex-grow .35s var(--ease);
 }
-.photo-track span {
-  height: 3px;
-  background: color-mix(in srgb, var(--blue) 45%, transparent);
+.slant-track button[aria-current] { flex-grow: 2.6; }
+.slant-track span {
+  height: 9px;
+  background: color-mix(in srgb, var(--foreground) 20%, transparent);
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 100%, 4px 100%);
   transition: background-color .2s;
 }
-.photo-track button:hover span { background: var(--accent-text); }
-.photo-track button[aria-current] span { background: var(--foreground); }
-.photo-place { min-width: 8ch; color: var(--muted); font: 13px/1 var(--mono); text-align: right; }
+.slant-track button:hover span { background: color-mix(in srgb, var(--foreground) 50%, transparent); }
+.slant-track button[aria-current] span { background: var(--accent-text); }
+@media (prefers-reduced-motion: reduce) {
+  .slant-track button { transition: none; }
+}
 
 /* ---------- selected projects ---------- */
 .about-projects { margin-top: 88px; }

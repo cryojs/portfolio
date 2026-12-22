@@ -1,6 +1,7 @@
 import { Award, Hammer, Trophy } from 'lucide-react'
 import { projects, smallProjects } from '../data/portfolio'
 import { LinkBadge, NextPage, PageIntro } from '../components/Editorial'
+import { PyList, PyNumber } from '../components/Code'
 import PageEmblem from '../components/PageEmblem'
 import ProjectGallery from '../components/ProjectGallery'
 
@@ -79,17 +80,14 @@ export default function Projects({ headingRef }) {
               {item.context && <ProjectContext context={item.context} />}
               <p className="project-description">{item.description}</p>
               {item.role && (
-                <p className="project-tech">
-                  <span className="project-tech-label">{item.role.team}</span>
-                  <span className="sr-only">: </span>
-                  {item.role.part}
-                </p>
+                <PyNumber
+                  name="team_size"
+                  value={item.role.size}
+                  label={`team of ${item.role.size}`}
+                  comment={item.role.part}
+                />
               )}
-              <p className="project-tech">
-                <span className="project-tech-label">built with</span>
-                <span className="sr-only">: </span>
-                {item.tech.join(' · ')}
-              </p>
+              <PyList name="built_with" label="built with" items={item.tech} />
               <ProjectLinks item={item} />
             </div>
             <ProjectGallery media={item.media} title={item.title} />
@@ -116,11 +114,7 @@ export default function Projects({ headingRef }) {
                   </p>
                   <h3>{item.title}</h3>
                   <p className="small-project-description">{item.description}</p>
-                  <p className="project-tech">
-                    <span className="project-tech-label">built with</span>
-                    <span className="sr-only">: </span>
-                    {item.tech.join(' · ')}
-                  </p>
+                  <PyList name="built_with" label="built with" items={item.tech} />
                   <ProjectLinks item={item} />
                 </div>
               </article>
