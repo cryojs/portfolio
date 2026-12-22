@@ -57,7 +57,8 @@ export default function GravityGrid({ page, light }) {
       const b = pull(x, y, pointer)
       // The last cells lie flat, where the CSS grid takes over.
       const hold = Math.min(1, (HEIGHT - y) / (CELL * 3))
-      return [x + (a[0] + b[0]) * hold, y + (a[1] + b[1]) * hold]
+      // Nothing rises past the top edge, where the header would cut it off.
+      return [x + (a[0] + b[0]) * hold, Math.max(0.5, y + (a[1] + b[1]) * hold)]
     }
 
     const draw = () => {
@@ -79,12 +80,19 @@ export default function GravityGrid({ page, light }) {
           if (y) g.lineTo(px, py)
           else g.moveTo(px, py)
         }
-      for (let y = 0; y < HEIGHT; y += CELL)
+      const row = (y) => {
         for (let x = first; x <= width + CELL; x += STEP) {
           const [px, py] = point(x, y + 0.5)
           if (x > first) g.lineTo(px, py)
           else g.moveTo(px, py)
         }
+      }
+      for (let y = CELL; y < HEIGHT; y += CELL) row(y)
+      g.stroke()
+      // The top line is the header's border, sagging with everything else.
+      g.beginPath()
+      row(0)
+      g.strokeStyle = light ? 'rgba(8, 9, 13, 0.3)' : 'rgba(185, 192, 220, 0.42)'
       g.stroke()
     }
 
