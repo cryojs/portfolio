@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import BobaEmblem from './BobaEmblem'
 
 // Original vector collages: optics, mechanical assemblies, cut-paper fins, and
 // correspondence. No reference artwork is embedded or traced.
@@ -8,7 +7,6 @@ export default function PageEmblem({ kind, className = '' }) {
   const ink = `url(#${id}-ink)`
   const dots = `url(#${id}-dots)`
   const checker = `url(#${id}-check)`
-  if (kind === 'about') return <BobaEmblem className={className} />
   return (
     <svg viewBox="0 0 400 400" className={`page-emblem emblem-${kind} ${className}`} aria-hidden="true" fill="none">
       <defs>

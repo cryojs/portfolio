@@ -102,7 +102,7 @@ test('mouse clicks emit a short-lived burst unless motion is reduced', async ({ 
   expect(await page.evaluate(() => window.__bursts)).toBe(0)
 })
 test('boba can be stirred with bounded pointer and keyboard input', async ({ page }) => {
-  await page.goto('/about')
+  await page.goto('/')
   const straw = page.getByRole('slider', { name: 'stir bubble tea' })
   await straw.focus()
   await page.keyboard.press('ArrowRight')
@@ -133,57 +133,19 @@ test('boba can be stirred with bounded pointer and keyboard input', async ({ pag
   await page.locator('.emblem-about').screenshot({ path: 'test-results/boba-stir.png' })
 })
 
-test('home objects stand on a tilted 3D ring and ride it into place clockwise', async ({ page }) => {
+test('the grid bends toward the star and follows the pointer', async ({ page }) => {
   await page.goto('/')
-  const scene = page.locator('.home-scene')
-  await expect(scene).toHaveClass(/is-entering/)
-  const motion = await scene.evaluate((root) => {
-    const order = ['about', 'work', 'photo-right', 'contact', 'projects', 'photo-left']
-    return order.map((slot) => {
-      const node = root.querySelector(`[data-slot="${slot}"]`)
-      const [animation] = node.getAnimations().filter((a) => a.effect.getKeyframes().some((k) => '--phi' in k))
-      const frames = animation.effect.getKeyframes()
-      return {
-        delay: animation.effect.getTiming().delay,
-        slot,
-        startPhi: parseFloat(frames[0]['--phi']),
-        endPhi: parseFloat(frames.at(-1)['--phi']),
-        startBlur: frames[0].filter,
-      }
-    })
-  })
-  expect(motion).toHaveLength(6)
-  for (let i = 1; i < motion.length; i++) expect(motion[i].delay).toBeGreaterThan(motion[i - 1].delay)
-  for (const item of motion) {
-    expect(item.endPhi).toBeGreaterThan(item.startPhi)
-    expect(item.startBlur).not.toBe('blur(0px)')
-  }
-  await expect(scene).not.toHaveClass(/is-entering/, { timeout: 5000 })
-  // Every ride ends exactly at the object's resting slot on the ring.
-  for (const item of motion) {
-    const resting = await page.locator(`[data-slot="${item.slot}"]`).evaluate((node) => {
-      node.getAnimations().forEach((animation) => {
-        if (animation.effect.getKeyframes().some((k) => '--phi' in k)) animation.finish()
-      })
-      return parseFloat(getComputedStyle(node).getPropertyValue('--phi'))
-    })
-    expect(item.endPhi).toBeCloseTo(resting, 3)
-  }
-  // Real perspective: the far pair renders smaller and higher than the near pair.
-  const box = (slot) => page.locator(`[data-slot="${slot}"] > :first-child`).boundingBox()
-  const [about, work, contact, projects, side] = await Promise.all(['about', 'work', 'contact', 'projects', 'photo-left'].map(box))
-  expect(about.width).toBeLessThan(projects.width)
-  expect(work.width).toBeLessThan(contact.width)
-  expect(about.y).toBeLessThan(side.y)
-  expect(side.y).toBeLessThan(projects.y)
-  const titleAboveObjects = await scene.evaluate((root) => {
-    const titleZ = Number(getComputedStyle(root.querySelector('.home-title')).zIndex)
-    const worldZ = parseInt(getComputedStyle(root.querySelector('.home-world')).zIndex, 10) || 0
-    return worldZ < titleZ
-  })
-  expect(titleAboveObjects).toBe(true)
+  await page.waitForTimeout(1500)
+  const read = () => page.locator('.gravity-grid').evaluate((canvas) => canvas.toDataURL())
+  const settled = await read()
+  await page.mouse.move(700, 300)
+  await expect.poll(read).not.toBe(settled)
+  // Reduced motion draws the settled grid and ignores the pointer.
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
-  await expect(scene).not.toHaveClass(/is-entering/)
-  expect(await page.locator('.scene-object').first().evaluate((el) => el.getAnimations().length)).toBe(0)
+  await page.waitForTimeout(500)
+  const still = await read()
+  await page.mouse.move(500, 400)
+  await page.waitForTimeout(300)
+  expect(await read()).toBe(still)
 })

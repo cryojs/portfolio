@@ -1,5 +1,3 @@
-@import '@fontsource/cormorant-garamond/latin-400.css';
-@import '@fontsource/cormorant-garamond/latin-400-italic.css';
 @import '@fontsource-variable/jetbrains-mono';
 @font-face {
   font-family: 'Inter Variable';
@@ -14,14 +12,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/GeistPixel-Square-subset.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Minecraft Local';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Minecraft-digits.woff2') format('woff2');
+  src: url('/fonts/GeistPixel-Square.woff2') format('woff2');
 }
 
 :root {
@@ -36,7 +27,7 @@
   --luminous: #176bfa;
   --muted: #a6aab7;
   --line: rgba(185, 192, 220, 0.22);
-  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --display: 'Geist Pixel Square', 'JetBrains Mono Variable', monospace;
   --mono: 'JetBrains Mono Variable', 'Courier New', monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -103,7 +94,6 @@ svg {
   background: var(--blue);
 }
 .site-footer,
-.home-control,
 .text-link,
 summary {
   font-family: var(--mono);
@@ -212,12 +202,6 @@ summary {
 .site-header nav a:hover:after,
 .site-header nav a[aria-current='page']:after {
   transform: scaleX(1);
-}
-.home-control {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 9px;
 }
 .site-footer {
   margin: 0 4%;
@@ -347,7 +331,7 @@ summary {
   position: absolute;
   left: 102px;
   top: 7px;
-  font: 70px/1 var(--serif);
+  font: 70px/1 var(--display);
   z-index: 2;
 }
 .inner-page {
@@ -360,7 +344,7 @@ summary {
   margin-bottom: 58px;
 }
 .page-intro h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 400;
   font-size: clamp(74px, 8.3vw, 128px);
   line-height: 0.86;
@@ -634,12 +618,6 @@ details[open] summary > span {
   align-items: center;
   gap: 20px;
 }
-.home-control {
-  font:
-    15px/1.5 'Inter Variable',
-    sans-serif;
-  min-height: 44px;
-}
 .site-footer {
   font-size: 13px;
   letter-spacing: 0;
@@ -731,45 +709,26 @@ summary {
   overflow: clip;
   z-index: 0;
 }
-/* The same quiet backdrop on every page: a pool of the blue behind the
-   emblem, faint spiral arms winding out of it, a little floating glass. */
-.backdrop-glow {
+/* One measured sheet under every page. The canvas draws the part of the grid
+   that bends; below it the same lines carry on as plain CSS. */
+.site {
+  --cell: 48px;
+  --grid-line: rgb(120 140 255 / .075);
+}
+.site.theme-paper { --grid-line: rgb(23 44 232 / .085); }
+.cyber-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 768px 0 0;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) center top / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center top / var(--cell) var(--cell);
+}
+.gravity-grid {
   position: absolute;
   inset: 0 0 auto;
-  height: 1000px;
-  background: radial-gradient(560px 420px at 76% 290px, rgb(35 35 255 / .2), rgb(35 35 255 / .06) 45%, transparent 72%);
-}
-.backdrop-arcs {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 1000px;
-  fill: none;
-  stroke: #2323ff;
-  stroke-width: 1;
-  opacity: .38;
-  mask-image: radial-gradient(900px 640px at 76% 290px, #000 20%, transparent 75%);
-}
-.backdrop-arcs path:nth-child(2) { opacity: .7; }
-.backdrop-arcs path:nth-child(3) { opacity: .45; }
-.glass-shard.backdrop-shard {
-  left: calc(var(--x) * 1%);
-  top: calc(var(--y) * 1px);
-  width: calc(var(--size) * 1px);
-}
-/* Backdrop glass skips sampling what is behind it; a tint reads the same. */
-.backdrop-shard .glass-pane { backdrop-filter: none; background-color: rgb(35 35 255 / .1); }
-.theme-paper .backdrop-glow {
-  background: radial-gradient(560px 420px at 76% 290px, rgb(35 35 255 / .1), rgb(35 35 255 / .03) 45%, transparent 72%);
-}
-.theme-paper .backdrop-arcs { opacity: .28; }
-@media (prefers-reduced-motion: reduce) {
-  .cyber-backdrop .glass-float { animation: none; }
-}
-@media (max-width: 760px) {
-  .glass-shard.backdrop-shard { width: calc(var(--size) * .6px); }
-  .backdrop-shard:nth-of-type(n + 3) { display: none; }
+  height: 768px;
 }
 .photo-placeholder .photo-empty {
   background:
@@ -1029,7 +988,7 @@ summary {
 }
 .about-info-card h2 {
   margin: 23px 0 12px;
-  font: 400 clamp(32px, 3.2vw, 48px)/1.05 var(--serif);
+  font: 400 clamp(32px, 3.2vw, 48px)/1.05 var(--display);
   letter-spacing: -0.035em;
   text-transform: none;
 }
@@ -1537,7 +1496,7 @@ summary {
 .about-page .about-info-card h2 {
   margin: 16px 0 0;
   color: var(--muted);
-  font: 400 clamp(42px, 5vw, 72px)/1.02 var(--serif);
+  font: 400 clamp(42px, 5vw, 72px)/1.02 var(--display);
 }
 
 .about-page .education-details {
@@ -1935,7 +1894,7 @@ summary {
    geometry stays unchanged; only the surrounding tabs and frame soften. */
 
 /* Header: always one row. Tablets keep the centred nav; phones collapse the
-   wordmark to its star (it already links home) and drop the home shortcut. */
+   wordmark to its star. */
 @media (max-width: 1100px) {
   .site-header nav a { padding: 8px 13px; font-size: 16px; }
   .header-controls { gap: 10px; }
@@ -1943,8 +1902,7 @@ summary {
 @media (max-width: 760px) {
   .site { --header-height: 60px; }
   .site-header { gap: 8px; padding: 0 12px 0 16px; }
-  .wordmark > span,
-  .home-control { display: none; }
+  .wordmark > span { display: none; }
   .wordmark > .star { width: 28px; height: 30px; }
   .site-header nav { position: relative; left: auto; gap: 0; transform: none; }
   .site-header nav a { padding: 8px 10px; font-size: 15px; }
@@ -1960,4 +1918,193 @@ summary {
   .site-footer-copy { display: none; }
   .site-footer { justify-content: center; }
   .site-footer-links { gap: 14px; }
+}
+
+/* ---------- photo stack: click to flip through ---------- */
+.photo-stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  transition: opacity 0.45s ease;
+}
+.photo-stack[data-ready='false'] { opacity: 0; }
+.photo-stack-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.photo-stack-layer-back {
+  background: var(--blue);
+  transform: translate(-8px, 8px);
+}
+.photo-stack-layer-front {
+  border: 1px solid var(--foreground);
+  opacity: .6;
+  transform: translate(8px, -8px);
+}
+.photo-stack-frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  box-shadow: 0 0 0 1px #ffffff40;
+}
+.photo-stack-frame > .photo {
+  height: 100%;
+  border: 0;
+  box-shadow: none;
+  animation: photo-stack-enter 0.6s var(--ease) both;
+}
+
+.photo-stack-control {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  cursor: pointer;
+}
+.photo-stack-control:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -5px;
+}
+.photo-stack-count {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 22px;
+  padding: 0 8px;
+  background: #000;
+  color: #fff;
+  font: 500 11px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+  animation: photo-stack-enter 0.6s var(--ease) both;
+}
+.photo-stack-count-text { display: block; }
+.theme-paper .photo-stack-count { background: var(--ink); }
+
+/* Pixel letters run wider than the old serif, so headings step down a size. */
+.page-intro h1 { font-size: clamp(44px, 7vw, 100px); line-height: .95; }
+.theme-dark .page-intro h1 em { color: #6479ff; }
+.about-page .about-info-card h2 { font-size: clamp(34px, 3.6vw, 52px); }
+
+/* ---------- the opening page: the star, and the grid it bends ---------- */
+.about-page .page-intro {
+  display: grid;
+  align-content: center;
+  min-height: 430px;
+  margin-bottom: 72px;
+}
+.about-page .page-intro h1 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(64px, 10.5vw, 148px);
+  line-height: .84;
+  letter-spacing: -.06em;
+}
+.intro-greeting {
+  display: block;
+  margin: 0 0 22px 4px;
+  color: var(--muted);
+  font: 500 clamp(17px, 1.6vw, 21px)/1.4 var(--mono);
+  letter-spacing: 0;
+}
+.intro-lines {
+  display: grid;
+  gap: 4px;
+  margin: 34px 0 0 4px;
+  color: var(--foreground);
+  font: 400 clamp(16px, 1.45vw, 19px)/1.6 var(--mono);
+}
+.intro-lines span + span { color: var(--muted); }
+.about-page .page-intro h1 > .sun-emblem {
+  top: 50%;
+  right: 2%;
+  width: clamp(230px, 25vw, 330px);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 1;
+  transform: translateY(-50%);
+}
+.page-intro .sun-emblem > .star {
+  position: static;
+  width: 100%;
+  height: 100%;
+  color: var(--foreground);
+  transform: none;
+}
+.about-page .about-portrait { padding: 0; transform: none; }
+.about-page .about-portrait::before { content: none; }
+.about-page .about-portrait .photo { height: 100%; border: 0; box-shadow: none; }
+
+/* ---------- selected projects ---------- */
+.about-projects { margin-top: 88px; }
+.project-picks {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: clamp(18px, 2.4vw, 32px);
+  margin-top: 24px;
+}
+.project-pick { display: grid; align-content: start; min-width: 0; }
+.project-pick-media {
+  height: clamp(170px, 17vw, 230px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color .25s;
+}
+.project-pick-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.project-pick:is(:hover, :focus-visible) .project-pick-media { border-color: var(--accent-text); }
+.project-pick h3 {
+  margin-top: 16px;
+  font: 400 clamp(26px, 2.3vw, 32px)/1.1 var(--display);
+  letter-spacing: -.03em;
+  text-transform: none;
+}
+.project-pick:is(:hover, :focus-visible) h3 { color: var(--accent-text); }
+.project-pick p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+
+/* ---------- next, interests, and a drink ---------- */
+.about-page .about-lower-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(170px, 230px);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+.about-boba .page-emblem {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: auto;
+}
+@media (max-width: 1000px) {
+  .about-page .about-lower-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 32px; }
+  .about-boba { grid-column: 1 / -1; justify-self: center; width: 210px; }
+}
+@media (max-width: 760px) {
+  .gravity-grid { opacity: .8; }
+  .about-page .page-intro { min-height: 0; padding-top: 178px; margin-bottom: 56px; }
+  .about-page .page-intro h1 { font-size: clamp(56px, 19vw, 118px); }
+  .about-page .page-intro h1 > .sun-emblem {
+    top: -178px;
+    right: 0;
+    width: 180px;
+    height: 180px;
+    opacity: 1;
+    transform: none;
+    z-index: auto;
+  }
+  .about-page .about-lower-grid,
+  .project-picks { grid-template-columns: minmax(0, 1fr); }
+  .project-pick-media { height: 200px; }
 }

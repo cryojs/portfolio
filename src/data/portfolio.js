@@ -25,7 +25,7 @@ const dsaHandbook = { brand: 'github', label: 'DSA Handbook', href: 'https://git
 export const experience = [
   {
     id: 'career-education-council',
-    role: 'iOS Developer (Co-op)',
+    role: 'iOS Developer (High School Co-op)',
     company: 'Career Education Council',
     website: 'https://www.careereducationcouncil.ca/',
     logo: '/logos/develop-the-future-program.jpg',
@@ -71,6 +71,7 @@ export const projects = [
   {
     id: 'posty',
     title: 'Posty',
+    summary: 'a voice-controlled delivery robot, 1st at terminal x26',
     preview: { src: '/projects/posty/video-poster.jpg', width: 1920, height: 1080, alt: 'Posty landing page' },
     dates: 'Nov. 2026',
     context: { icon: 'trophy', prefix: '1st at', label: 'Terminal X26', href: 'https://events.cantutor.ai/results' },
@@ -136,6 +137,7 @@ export const projects = [
   {
     id: 'friction',
     title: 'Friction',
+    summary: 'ai qa for live websites, browserbase finalist at hack the north',
     preview: { src: '/projects/friction/video-poster.jpg', width: 1920, height: 1080, alt: 'Friction home page' },
     dates: 'Sept. 2026',
     // Optional: where or why a project was made, shown beside its dates.
@@ -213,6 +215,7 @@ export const projects = [
   {
     id: 'tidebreak',
     title: 'Tidebreak',
+    summary: 'a 2d platformer with hand-written physics',
     preview: { src: '/projects/tidebreak/video-poster.jpg', width: 1280, height: 800, alt: 'Tidebreak gameplay' },
     dates: 'Apr. 2026 to July 2026',
     context: { icon: 'scratch', prefix: 'built from scratch on', label: 'MonoGame' },

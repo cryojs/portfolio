@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
 import { aboutCopy, photographs } from '../data/editorial'
-import { education, experience, profile } from '../data/portfolio'
-import { LinkBadge, NextPage, PageIntro, Photo } from '../components/Editorial'
-import PageEmblem from '../components/PageEmblem'
+import { education, experience, profile, projects } from '../data/portfolio'
+import { LinkBadge, NextPage, PageIntro, PhotoStack, Star } from '../components/Editorial'
+import BobaEmblem from '../components/BobaEmblem'
 import MusicPreview from '../components/MusicPreview'
 
 function CompanyChip({ item, index }) {
@@ -21,16 +21,19 @@ function CompanyChip({ item, index }) {
 export default function About({ headingRef }) {
   return (
     <div className="inner-page about-page">
-      <PageIntro headingRef={headingRef}>
-        sharing a little
+      <PageIntro headingRef={headingRef} lines={['computer science @ uwaterloo.', 'combining code with curiosity']}>
+        <span className="intro-greeting">hi! i’m</span>
+        jason
         <br />
-        about <em>myself</em>
-        <PageEmblem kind="about" />
+        sun
+        <span className="page-emblem sun-emblem" aria-hidden="true">
+          <Star brand />
+        </span>
       </PageIntro>
 
       <div className="about-hero-grid">
         <figure className="about-portrait">
-          <Photo photo={photographs.portrait} />
+          <PhotoStack photos={photographs} />
         </figure>
 
         <section className="about-current about-section" id="currently">
@@ -73,6 +76,21 @@ export default function About({ headingRef }) {
           </ul>
         </section>
       </div>
+
+      <section className="about-projects about-section" id="projects">
+        <span className="section-kicker">projects:</span>
+        <div className="project-picks">
+          {projects.map((item) => (
+            <a className="project-pick" href={`/projects/${item.id}`} key={item.id}>
+              <span className="project-pick-media">
+                <img src={item.media.image || item.media.gameplay} alt="" decoding="async" />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className="about-previous about-section" id="experience">
         <div className="about-section-heading">
@@ -167,6 +185,9 @@ export default function About({ headingRef }) {
             <li>currently listening to <MusicPreview /> by quadeca</li>
           </ul>
         </section>
+        <div className="about-boba">
+          <BobaEmblem />
+        </div>
       </div>
 
       <div className="about-info-grid">

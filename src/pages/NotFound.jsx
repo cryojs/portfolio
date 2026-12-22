@@ -1,4 +1,4 @@
-import { chapters } from '../data/chapters'
+import { chapters, pathFor } from '../data/chapters'
 import { NextPage, PageIntro } from '../components/Editorial'
 
 export default function NotFound({ headingRef }) {
@@ -17,7 +17,7 @@ export default function NotFound({ headingRef }) {
         <ul className="bullet-list">
           {chapters.map((item) => (
             <li key={item.id}>
-              <a href={`/${item.id}`}>{item.label}</a> · {item.subtitle.toLowerCase()}
+              <a href={pathFor(item.id)}>{item.label}</a> · {item.subtitle.toLowerCase()}
             </li>
           ))}
         </ul>

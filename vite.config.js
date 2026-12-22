@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
-import { chapters, pageTitles } from './src/data/chapters.js'
+import { chapters, pageTitles, pathFor } from './src/data/chapters.js'
 import { projects, smallProjects } from './src/data/portfolio.js'
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -11,23 +11,25 @@ const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').rep
 function staticRoutes() {
   let origin
   const pages = [
-    ...chapters.map(({ id, subtitle }) => ({ path: id, title: pageTitles[id], description: `${subtitle}.` })),
+    // /about keeps a file so old links load; the app moves them to the root.
+    ...chapters.map(({ id, subtitle }) => ({ path: id, address: pathFor(id), title: pageTitles[id], description: `${subtitle}.` })),
     ...[...projects, ...smallProjects].map((item) => ({
       path: `projects/${item.id}`,
+      address: `/projects/${item.id}`,
       title: `${item.title} · jason sun`,
       description: item.description,
       preview: item.preview,
     })),
   ]
-  const render = (html, { path, title, description, preview }) => {
+  const render = (html, { address, title, description, preview }) => {
     const set = (source, attribute, value) =>
       source.replace(new RegExp(`(<meta ${attribute} content=")[^"]*`), (_, start) => start + escape(value))
     let page = html.replace(/<title>.*<\/title>/, `<title>${escape(title)}</title>`)
-    page = page.replace(/(<link rel="canonical" href=")[^"]*/, (_, start) => `${start}${origin}/${path}`)
+    page = page.replace(/(<link rel="canonical" href=")[^"]*/, (_, start) => `${start}${origin}${address}`)
     page = set(page, 'name="description"', description)
     page = set(page, 'property="og:title"', title)
     page = set(page, 'property="og:description"', description)
-    page = set(page, 'property="og:url"', `${origin}/${path}`)
+    page = set(page, 'property="og:url"', `${origin}${address}`)
     if (preview) {
       page = set(page, 'property="og:image"', origin + preview.src)
       page = set(page, 'property="og:image:width"', String(preview.width))

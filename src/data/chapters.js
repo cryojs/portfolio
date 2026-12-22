@@ -25,10 +25,12 @@ export const chapters = [
   },
 ]
 
+// About is the front page, so it lives at the root.
+export const pathFor = (id) => (id === 'about' ? '/' : `/${id}`)
+
 // Titles shown in the browser tab for each page.
 export const pageTitles = {
-  home: 'jason sun · developer & cs student',
-  about: 'about · jason sun',
+  about: 'jason sun · developer & cs student',
   work: 'work · jason sun',
   projects: 'projects · jason sun',
   contact: 'contact · jason sun',
@@ -39,8 +41,8 @@ const aboutAnchors = ['currently', 'skills', 'education']
 
 // '/projects/posty' → { page: 'projects', anchor: 'project-posty' }
 export function resolveRoute(pathname = '/', hash = '') {
-  const [page = 'home', item, ...rest] = pathname.split('/').filter(Boolean)
-  const known = page === 'home' || chapters.some(({ id }) => id === page)
+  const [page = 'about', item, ...rest] = pathname.split('/').filter(Boolean)
+  const known = chapters.some(({ id }) => id === page)
   if (!known || rest.length) return { page: 'notfound', anchor: null }
   if (item) {
     if (page === 'work') return { page, anchor: `work-${item}` }
@@ -54,13 +56,14 @@ export function resolveRoute(pathname = '/', hash = '') {
   }
 }
 
-// The site used to route on the hash. Returns the real path for an old
-// '#projects/posty' style link, or null when the hash isn't one.
-export function legacyPath(hash = '') {
+// The site used to route on the hash, and about used to have its own page.
+// Returns the current address for an old link, or null when there is none.
+export function legacyPath(pathname = '/', hash = '') {
+  if (/^\/about\/?$/.test(pathname)) return `/${hash}`
+  if (pathname !== '/') return null
   const value = hash.replace(/^#\/?/, '')
-  if (['home', 'intro'].includes(value)) return '/'
+  if (['home', 'intro', 'about'].includes(value)) return '/'
   if (['experience', 'log'].includes(value)) return '/work'
-  if (aboutAnchors.includes(value)) return `/about#${value}`
   const { page } = resolveRoute(`/${value}`)
-  return value && page !== 'home' && page !== 'notfound' ? `/${value}` : null
+  return value && !['about', 'notfound'].includes(page) ? `/${value}` : null
 }

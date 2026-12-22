@@ -199,12 +199,17 @@ export function LinkBadge({ href, brand, image, children, external = false, clas
   return <a href={href} className={badgeClassName} {...props}>{content}</a>
 }
 
-export function PageIntro({ children, headingRef }) {
+export function PageIntro({ children, headingRef, lines }) {
   return (
     <div className="page-intro">
       <h1 tabIndex={-1} ref={headingRef}>
         {children}
       </h1>
+      {lines && (
+        <p className="intro-lines">
+          {lines.map((line) => <span key={line}>{line}</span>)}
+        </p>
+      )}
     </div>
   )
 }

@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { chapters, legacyPath, pageTitles, resolveRoute } from './data/chapters'
+import { chapters, legacyPath, pageTitles, pathFor, resolveRoute } from './data/chapters'
 import { profile } from './data/portfolio'
 import { BrandMark, Star } from './components/Editorial'
-import CyberBackdrop from './components/CyberGraphics'
-import Home from './pages/Home'
+import GravityGrid from './components/GravityGrid'
 import About from './pages/About'
 import Work from './pages/Work'
 import Projects from './pages/Projects'
@@ -13,14 +12,12 @@ import './pages/InnerPages.css'
 import CustomCursor from './components/CustomCursor'
 
 const readRoute = () => {
-  // Only the root ever carried old hash routes.
-  const moved = window.location.pathname === '/' && legacyPath(window.location.hash)
+  const moved = legacyPath(window.location.pathname, window.location.hash)
   if (moved) window.history.replaceState(window.history.state, '', moved)
   const { pathname, hash } = window.location
   return { ...resolveRoute(pathname, hash), path: pathname + hash }
 }
 const pages = {
-  home: Home,
   about: About,
   work: Work,
   projects: Projects,
@@ -181,13 +178,13 @@ export default function App() {
         <nav ref={navRef} aria-label="Main navigation">
           <span
             className="nav-selection"
-            data-active={route.page !== 'home'}
+            data-active={route.page !== 'notfound'}
             aria-hidden="true"
           />
           {chapters.map((item) => (
             <a
               key={item.id}
-              href={`/${item.id}`}
+              href={pathFor(item.id)}
               aria-current={route.page === item.id ? 'page' : undefined}
             >
               {item.label.toLowerCase()}
@@ -195,11 +192,6 @@ export default function App() {
           ))}
         </nav>
         <div className="header-controls">
-          {route.page !== 'home' && (
-            <a href="/" className="home-control">
-              ↖ home
-            </a>
-          )}
           <button
             className="theme-toggle"
             onClick={() => setTheme(light ? 'dark' : 'light')}
@@ -226,7 +218,7 @@ export default function App() {
           </button>
         </div>
       </header>
-      <CyberBackdrop page={route.page} key={`backdrop-${route.page}`} />
+      <GravityGrid page={route.page} light={light} />
       <main id="content" key={route.page} className={`page page-${route.page}`}>
         <Page headingRef={headingRef} anchor={route.anchor} />
       </main>
