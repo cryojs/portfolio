@@ -22,7 +22,7 @@ const TRACKS = [
 ]
 
 const MAX_VOLUME = 0.5
-const DEFAULT_VOLUME = 0.42
+const DEFAULT_VOLUME = 0.3
 const VOLUME_CURVE = 1.7
 
 function formatTime(seconds) {
