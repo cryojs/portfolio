@@ -184,7 +184,7 @@ export default function About({ headingRef }) {
               , and reading
             </li>
             <li>cats and chocolate</li>
-            <li>currently listening to <MusicPreview /> by quadeca</li>
+            <li>currently listening to <MusicPreview /></li>
           </ul>
         </section>
         <div className="about-boba">

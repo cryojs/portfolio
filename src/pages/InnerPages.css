@@ -27,9 +27,6 @@
 }
 
 
-.work-page .page-intro h1 > .page-emblem { transform: rotate(9deg); }
-.projects-page .page-intro h1 > .page-emblem { transform: rotate(-12deg); }
-.contact-page .page-intro h1 > .page-emblem { transform: rotate(4deg); }
 
 /* ---------- work ---------- */
 

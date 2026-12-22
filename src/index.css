@@ -556,7 +556,6 @@ details[open] summary > span {
   --foreground: #f1f1f4;
   --muted: #b3b8c7;
   --accent-text: #3a50ff;
-  --graphic-cutout: var(--ink);
   color: var(--foreground);
   color-scheme: dark;
 }
@@ -566,7 +565,6 @@ details[open] summary > span {
   --foreground: #08090d;
   --muted: #515866;
   --accent-text: #172ce8;
-  --graphic-cutout: var(--paper);
   color-scheme: light;
 }
 .site-header {
@@ -1938,6 +1936,7 @@ summary {
   --tick: color-mix(in srgb, var(--foreground) 62%, transparent);
   position: relative;
   border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+  transition: border-color .25s;
 }
 :is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media)::before {
   content: '';
@@ -1955,8 +1954,41 @@ summary {
   mask-repeat: no-repeat;
   transition: inset .25s var(--ease);
 }
-.project-pick:is(:hover, :focus-visible) .project-pick-media { --tick: var(--accent-text); }
+/* Hovering any picture lights its frame and lets the corners out. */
+:is(.photo-frame, .project-gallery):hover,
+.photo-frame:focus-within,
+.small-project:hover .small-project-thumb,
+.project-pick:is(:hover, :focus-visible) .project-pick-media {
+  --tick: var(--accent-text);
+  border-color: var(--accent-text);
+}
+:is(.photo-frame, .project-gallery):hover::before,
+.photo-frame:focus-within::before,
+.small-project:hover .small-project-thumb::before,
 .project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -12px; }
+
+/* Every page's emblem: one solid shape in an orbit, bending the grid. */
+.page-intro h1 > .page-emblem {
+  top: 50%;
+  right: 2%;
+  width: clamp(220px, 23vw, 300px);
+  height: auto;
+  overflow: visible;
+  color: var(--foreground);
+  opacity: 1;
+  transform: translateY(-50%);
+}
+.page-emblem > .silhouette { color: var(--foreground); }
+@media (max-width: 760px) {
+  .inner-page:not(.about-page) .page-intro:has(.page-emblem) { padding-top: 138px; }
+  .page-intro h1 > .page-emblem {
+    inset: -138px 0 auto auto;
+    z-index: auto;
+    width: 144px;
+    height: 144px;
+    transform: none;
+  }
+}
 
 /* ---------- the opening page: the star, and the grid it bends ---------- */
 .about-page .page-intro {
