@@ -5,7 +5,7 @@ import './Code.css'
 // and the plain values instead of the punctuation.
 export function PyList({ name, label, items }) {
   return (
-    <p className="py">
+    <p className="py py-list" style={{ '--hang': `${`${name} = [`.length}ch` }}>
       <span className="sr-only">{`${label}: ${items.join(', ')}`}</span>
       <span aria-hidden="true">
         {name} <i className="py-op">=</i>{' '}

@@ -19,8 +19,21 @@
 .py-num { color: var(--py-num); }
 .py-item { white-space: nowrap; }
 .py-line { display: block; }
-.py-comment { display: block; padding-left: 2ch; color: var(--muted); text-indent: -2ch; }
-.py-comment::before { content: '# '; }
-/* Wrapped lines hang four spaces in, like the real thing. */
-p.py { margin-top: 18px; padding-left: 4ch; text-indent: -4ch; }
-p.py > .py-comment { margin-left: -4ch; text-indent: -2ch; }
+/* Every wrapped line of a comment gets its own #, as it would need to run. */
+.py-comment {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding-left: 2ch;
+  color: var(--muted);
+}
+.py-comment::before {
+  content: '#\A#\A#\A#\A#\A#\A#\A#';
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: pre;
+}
+p.py { margin-top: 18px; }
+/* Wrapped items line up with the first one, just past the bracket (PEP 8). */
+.py-list { padding-left: var(--hang); text-indent: calc(var(--hang) * -1); }
