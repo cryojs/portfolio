@@ -129,7 +129,7 @@ export default function Projects({ headingRef }) {
         </section>
       )}
 
-      <NextPage href="/contact" name="contact" silhouette="letter" />
+      <NextPage href="/contact" name="contact" />
     </div>
   )
 }

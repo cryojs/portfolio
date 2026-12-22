@@ -96,7 +96,7 @@ export default function Work({ headingRef, anchor }) {
         ))}
       </div>
 
-      <NextPage href="/projects" name="projects" silhouette="cube" />
+      <NextPage href="/projects" name="projects" />
     </div>
   )
 }

@@ -173,13 +173,6 @@
   white-space: nowrap;
 }
 
-.music-full-song {
-  color: #1a2bb8;
-  font: 12px/1.35 'Inter Variable', Arial, sans-serif;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .music-details-progress {
   display: block;
   width: 100%;

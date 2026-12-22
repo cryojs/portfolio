@@ -12,14 +12,12 @@ const TRACKS = [
     src: '/audio/Quadeca - Hell of a time.opus',
   },
   {
-    // Apple's own 30 second preview, streamed from them and linked back.
     title: "c'est la vie",
     artist: 'chandol',
     album: 'and uh',
     trackNumber: 3,
-    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d6/b7/d7/d6b7d7fb-65db-59ef-77b3-9ad75da249d1/859749184065_cover.jpg/300x300bb.jpg',
-    src: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/7f/d5/537fd5cb-2362-e27d-84f6-84fa98a4262b/mzaf_9814011503159590235.plus.aac.p.m4a',
-    fullSong: 'https://music.apple.com/ca/album/cest-la-vie/6825155846?i=6825156075',
+    cover: '/audio/and-uh-cover.jpg',
+    src: "/audio/chandol - C'est la vie.opus",
   },
 ]
 
@@ -138,11 +136,6 @@ function MusicTrack({ track }) {
                     <span aria-hidden="true">·</span>
                     <span>track {String(track.trackNumber).padStart(2, '0')}</span>
                   </span>
-                  {track.fullSong && (
-                    <a className="music-full-song" href={track.fullSong} target="_blank" rel="noreferrer">
-                      preview · full song on apple music
-                    </a>
-                  )}
                 </span>
               </span>
               <input className="music-details-progress" type="range" min="0" max={duration || 0} step="0.01" value={duration ? currentTime : 0}

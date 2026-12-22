@@ -198,7 +198,6 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
   await expect(theme).toHaveAccessibleName('dark theme')
   await expect(theme).not.toHaveAttribute('title')
   await expect(page.getByRole('combobox')).toHaveCount(0)
-  await expect(page.locator('.silhouette-bear')).toBeVisible()
   await theme.click()
   await page.reload()
   await expect(page.locator('.site')).toHaveClass(/theme-paper/)
@@ -218,6 +217,7 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
   await lightTheme.click()
   await page.goto('/work')
   await expect(page.locator('.work-page')).toBeVisible()
+  await expect(page.locator('.page-intro .silhouette-bear')).toBeVisible()
   await expect(page.locator('.site')).toHaveClass(/theme-dark/)
   await expect(page.locator('.work-entry')).toHaveCount(3)
   await expect(page.locator('.work-entry .work-entry-role').first()).toHaveCSS(

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronsRight, Globe } from 'lucide-react'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons'
-import Silhouette from './Silhouette'
 
 export function Star({ className = '', brand = false, ...props }) {
   const id = useId()
@@ -247,7 +246,7 @@ function usePull(ref, enabled) {
 }
 
 // The way on to the next page. Click it, or keep scrolling.
-export function NextPage({ href, name, silhouette, kicker = 'next page:', pull = true }) {
+export function NextPage({ href, name, kicker = 'next page:', pull = true }) {
   const ref = useRef(null)
   usePull(ref, pull)
   return (
@@ -257,7 +256,6 @@ export function NextPage({ href, name, silhouette, kicker = 'next page:', pull =
         {name}
         <ChevronsRight className="next-page-chevron" aria-hidden="true" size={34} strokeWidth={2} />
       </span>
-      <Silhouette kind={silhouette} className="next-page-silhouette" />
     </a>
   )
 }

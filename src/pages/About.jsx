@@ -206,7 +206,7 @@ export default function About({ headingRef }) {
         </div>
       </div>
 
-      <NextPage href="/work" name="work" silhouette="bear" />
+      <NextPage href="/work" name="work" />
     </div>
   )
 }
