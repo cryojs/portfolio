@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDown, ChevronUp, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import './Code.css'
 import './MusicPreview.css'
 
 const TRACKS = [
@@ -49,6 +50,16 @@ function MusicTrack({ track }) {
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = MAX_VOLUME * volume ** VOLUME_CURVE
   }, [volume])
+
+  // The song can sit anywhere in its line, so slide the card back on screen.
+  useLayoutEffect(() => {
+    if (!detailsOpen) return
+    const card = document.getElementById(detailsId)
+    const { left, right } = card.getBoundingClientRect()
+    const edge = 14
+    const over = Math.max(0, right - (document.documentElement.clientWidth - edge))
+    card.style.translate = `${Math.max(edge - left, -over)}px`
+  }, [detailsOpen, detailsId])
 
   useEffect(() => {
     if (!detailsOpen) return
@@ -131,10 +142,12 @@ function MusicTrack({ track }) {
                 <span className="music-details-copy">
                   <strong className="music-details-title">{track.title}</strong>
                   <span className="music-details-artist">{track.artist}</span>
-                  <span className="music-details-album-badge" aria-label={`${track.album}, track ${track.trackNumber}`}>
-                    <span>{track.album}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>track {String(track.trackNumber).padStart(2, '0')}</span>
+                  <span className="music-details-album py">
+                    <span className="sr-only">{`${track.album}, track ${track.trackNumber}`}</span>
+                    <span aria-hidden="true">
+                      track <i className="py-op">=</i> <i className="py-num">{track.trackNumber}</i>
+                      <span className="music-details-comment"># {track.album}</span>
+                    </span>
                   </span>
                 </span>
               </span>
@@ -143,14 +156,14 @@ function MusicTrack({ track }) {
                 style={{ '--progress-level': `${progress}%` }} disabled={!duration} onChange={seek} />
               <span className="music-details-time"><span>{formatTime(currentTime)}</span><span>{formatTime(duration)}</span></span>
               <span className="music-details-controls">
-                <button type="button" className="music-detail-action" aria-label={`${playing ? 'pause' : 'play'} ${track.title}`} aria-pressed={playing} disabled={!audioAvailable} onClick={play}>
+                <button type="button" className="music-detail-action slant-key" aria-label={`${playing ? 'pause' : 'play'} ${track.title}`} aria-pressed={playing} disabled={!audioAvailable} onClick={play}>
                   {playing ? <Pause aria-hidden="true" size={15} strokeWidth={2.2} /> : <Play aria-hidden="true" size={15} strokeWidth={2.2} />}
                 </button>
-                <button type="button" className="music-detail-action" aria-label={`restart ${track.title}`} disabled={!audioAvailable} onClick={restart}>
+                <button type="button" className="music-detail-action slant-key" aria-label={`restart ${track.title}`} disabled={!audioAvailable} onClick={restart}>
                   <RotateCcw aria-hidden="true" size={15} strokeWidth={2.2} />
                 </button>
                 <span className="music-detail-volume">
-                  <button type="button" className="music-mute" aria-label={`${volume === 0 ? 'unmute' : 'mute'} ${track.title}`} onClick={toggleMute}>
+                  <button type="button" className="music-mute slant-key" aria-label={`${volume === 0 ? 'unmute' : 'mute'} ${track.title}`} onClick={toggleMute}>
                     {volume === 0 ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
                   </button>
                   <input className="music-volume-slider" type="range"

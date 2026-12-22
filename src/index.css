@@ -1935,15 +1935,15 @@ summary {
   pointer-events: none;
 }
 
-/* One frame for every picture: a thin line with drafting ticks just outside
+/* One frame for every picture, and the song card: a thin line with drafting ticks just outside
    its corners. */
-:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media) {
+:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media, .music-details-popover) {
   --tick: color-mix(in srgb, var(--foreground) 62%, transparent);
   position: relative;
   border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
   transition: border-color .25s;
 }
-:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media)::before {
+:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media, .music-details-popover)::before {
   content: '';
   position: absolute;
   inset: -5px;

@@ -31,3 +31,17 @@ test('about keeps its sections and no longer carries the hobby archives', async 
   await expect(page.getByText('motion graphics')).toHaveCount(0)
   await expect(page.locator('#outside .link-badge-instagram')).toHaveAttribute('href', 'https://www.instagram.com/cryojs/')
 })
+
+test('the song card stays on screen on phones', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    for (const song of ['hell of a time', "c'est la vie"]) {
+      await page.getByRole('button', { name: `more details for ${song}` }).click()
+      const box = await page.locator('.music-details-popover').boundingBox()
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(width)
+      await page.keyboard.press('Escape')
+    }
+  }
+})
