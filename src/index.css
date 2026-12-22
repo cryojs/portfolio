@@ -2027,22 +2027,17 @@ summary {
   height: auto;
   aspect-ratio: 1;
   opacity: 1;
-  transform: translateY(-50%);
+  transform: translateY(-42%);
 }
 .page-intro .sun-emblem > .star {
   position: static;
   width: 100%;
   height: 100%;
   color: var(--foreground);
-  /* Hangs low in its dent, level with the name beside it; the grid still bends
-     around the box. */
-  transform: translateY(24%);
-}
-/* Closed, so the point the grid is drawn into stays hidden. */
-.sun-emblem .star-core { fill: var(--ink); }
-.theme-paper .sun-emblem .star-core { fill: var(--paper); }
-@media (max-width: 760px) {
-  .page-intro .sun-emblem > .star { transform: translateY(10%); }
+  /* The grid bends around the box. The star hangs below its middle, so the
+     point the lines are drawn into sits behind the top arm, not in the open
+     centre. */
+  transform: translateY(16%);
 }
 .about-page .about-portrait { justify-self: start; padding: 0; transform: none; }
 .about-page .about-portrait::before { content: none; }
@@ -2233,7 +2228,7 @@ summary {
   .about-page .page-intro { min-height: 0; padding-top: 178px; margin-bottom: 56px; }
   .about-page .page-intro h1 { font-size: clamp(56px, 19vw, 118px); }
   .about-page .page-intro h1 > .sun-emblem {
-    top: -178px;
+    top: -189px;
     right: 0;
     width: 180px;
     height: 180px;

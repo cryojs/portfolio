@@ -25,7 +25,6 @@ export function Star({ className = '', brand = false, ...props }) {
           </mask>
         </defs>
         <ellipse cx="100" cy="100" rx="84" ry="51" transform="rotate(-26 100 100)" fill="none" stroke="#172ce8" strokeWidth="6" />
-        <path className="star-core" d="M113 6Q114 78 188 88Q116 104 87 194Q91 121 12 112Q86 95 113 6Z" fill="none" transform="translate(100 100) scale(.41) translate(-100 -100)" />
         <path d="M113 6Q114 78 188 88Q116 104 87 194Q91 121 12 112Q86 95 113 6Z" mask={`url(#${id}-star-core-cutout)`} />
         <ellipse cx="100" cy="100" rx="84" ry="51" transform="rotate(-26 100 100)" fill="none" stroke="#172ce8" strokeWidth="6" clipPath={`url(#${id}-ring-front)`} />
       </> : <path d="M100 0L130 70L200 100L130 130L100 200L70 130L0 100L70 70Z" />}
