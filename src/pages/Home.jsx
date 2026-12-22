@@ -163,7 +163,7 @@ export default function Home({ headingRef }) {
 
       <div className="home-world world-objects">
         <div className="orbit-plane">
-          <a href="#about" data-slot="about" className="scene-object slot-about about-object" aria-label="about · the person behind the screen">
+          <a href="/about" data-slot="about" className="scene-object slot-about about-object" aria-label="about · the person behind the screen">
             {/* The portrait set in a block of glass, like the other links are
                 glass, so it reads as a way in rather than a gallery photo. */}
             <span className="about-glass">
@@ -171,19 +171,19 @@ export default function Home({ headingRef }) {
             </span>
             <span className="object-label"><i aria-hidden="true">01</i>about <span>↗</span></span>
           </a>
-          <a href="#work" data-slot="work" className="scene-object slot-work work-object" aria-label="work · my experience">
+          <a href="/work" data-slot="work" className="scene-object slot-work work-object" aria-label="work · my experience">
             <span className="object-art">
               <Silhouette kind="bear" finish="glass" />
             </span>
             <span className="object-label"><i aria-hidden="true">02</i>work <span>↗</span></span>
           </a>
-          <a href="#projects" data-slot="projects" className="scene-object slot-projects projects-object" aria-label="projects · what i've built">
+          <a href="/projects" data-slot="projects" className="scene-object slot-projects projects-object" aria-label="projects · what i've built">
             <span className="object-art">
               <Silhouette kind="quill" finish="glass" />
             </span>
             <span className="object-label"><i aria-hidden="true">03</i>projects <span>↗</span></span>
           </a>
-          <a href="#contact" data-slot="contact" className="scene-object slot-contact contact-object" aria-label="contact · get in touch">
+          <a href="/contact" data-slot="contact" className="scene-object slot-contact contact-object" aria-label="contact · get in touch">
             <span className="object-art">
               <Silhouette kind="letter" finish="glass" />
             </span>

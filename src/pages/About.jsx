@@ -49,7 +49,7 @@ export default function About({ headingRef }) {
             </li>
             <li>
               turning inspiration into ideas into working{' '}
-              <LinkBadge brand="ideas" href="#projects">
+              <LinkBadge brand="ideas" href="/projects">
                 projects
               </LinkBadge>
             </li>
@@ -83,7 +83,7 @@ export default function About({ headingRef }) {
             <span className="about-experience-mark" aria-hidden="true">•</span>
             <p className="about-experience-line">
               built{' '}
-              <LinkBadge brand="posty" href="#projects/posty">
+              <LinkBadge brand="posty" href="/projects/posty">
                 Posty
               </LinkBadge>
               , a voice-controlled delivery robot that won 1st place and $6K at Terminal X26
@@ -180,7 +180,7 @@ export default function About({ headingRef }) {
         </div>
       </div>
 
-      <NextPage href="#work" silhouette="bear">
+      <NextPage href="/work" silhouette="bear">
         learning by doing
       </NextPage>
     </div>

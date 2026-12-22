@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('music card exposes compact native controls and stays within a narrow page', async ({ page }) => {
-  await page.goto('/#about')
+  await page.goto('/about')
   const cards = page.locator('.music-card')
   const card = cards.first()
   await expect(cards).toHaveCount(2)
@@ -24,7 +24,7 @@ test('music card exposes compact native controls and stays within a narrow page'
 
 
 test('about keeps its sections and no longer carries the hobby archives', async ({ page }) => {
-  await page.goto('/#about')
+  await page.goto('/about')
   for (const id of ['currently', 'experience', 'next', 'outside', 'education'])
     await expect(page.locator(`#${id}`)).toBeVisible()
   await expect(page.locator('.hobbies-section, .hobby-collection, .motif-rule')).toHaveCount(0)

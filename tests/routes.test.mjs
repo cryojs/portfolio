@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { chapters, pageTitles, resolveRoute } from '../src/data/chapters.js'
+import { chapters, legacyPath, pageTitles, resolveRoute } from '../src/data/chapters.js'
 
 test('all four destinations resolve as independent pages', () => {
   assert.deepEqual(
@@ -8,32 +8,42 @@ test('all four destinations resolve as independent pages', () => {
     ['about', 'work', 'projects', 'contact'],
   )
   for (const { id } of chapters)
-    assert.deepEqual(resolveRoute(`#${id}`), { page: id, anchor: null })
+    for (const path of [`/${id}`, `/${id}/`])
+      assert.deepEqual(resolveRoute(path), { page: id, anchor: null })
 })
-test('legacy URLs still resolve to relevant content', () => {
-  for (const hash of ['#experience', '#log'])
-    assert.deepEqual(resolveRoute(hash), { page: 'work', anchor: null })
-  for (const anchor of ['skills', 'currently', 'education'])
-    assert.deepEqual(resolveRoute(`#${anchor}`), { page: 'about', anchor })
-})
-test('project deep links retain a stable destination', () => {
-  for (const project of ['friction', 'readify', 'refrain', 'tidebreak'])
-    assert.deepEqual(resolveRoute(`#projects/${project}`), {
+test('project and work paths point at their entry', () => {
+  for (const project of ['posty', 'friction', 'readify', 'refrain', 'tidebreak'])
+    assert.deepEqual(resolveRoute(`/projects/${project}`), {
       page: 'projects',
       anchor: `project-${project}`,
     })
-})
-test('home URLs resolve home and unknown URLs get a not-found page', () => {
-  for (const hash of ['', '#home', '#intro'])
-    assert.deepEqual(resolveRoute(hash), { page: 'home', anchor: null })
-  for (const hash of ['#unknown', '#projects-old', '#about/me'])
-    assert.deepEqual(resolveRoute(hash), { page: 'notfound', anchor: null })
-})
-test('work deep links open a specific entry', () => {
-  assert.deepEqual(resolveRoute('#work/usaco-guide'), {
+  assert.deepEqual(resolveRoute('/work/usaco-guide'), {
     page: 'work',
     anchor: 'work-usaco-guide',
   })
+})
+test('about sections stay addressable', () => {
+  for (const anchor of ['skills', 'currently', 'education'])
+    assert.deepEqual(resolveRoute('/about', `#${anchor}`), { page: 'about', anchor })
+})
+test('root resolves home and unknown paths get a not-found page', () => {
+  assert.deepEqual(resolveRoute('/'), { page: 'home', anchor: null })
+  for (const path of ['/unknown', '/projects-old', '/about/me', '/work/a/b'])
+    assert.deepEqual(resolveRoute(path), { page: 'notfound', anchor: null })
+})
+test('old hash links map to real paths', () => {
+  for (const [hash, path] of [
+    ['#home', '/'],
+    ['#projects', '/projects'],
+    ['#/projects/posty', '/projects/posty'],
+    ['#work/usaco-guide', '/work/usaco-guide'],
+    ['#experience', '/work'],
+    ['#education', '/about#education'],
+    ['', null],
+    ['#content', null],
+    ['#unknown', null],
+  ])
+    assert.equal(legacyPath(hash), path)
 })
 test('every page has a tab title', () => {
   for (const page of ['home', 'about', 'work', 'projects', 'contact', 'notfound'])

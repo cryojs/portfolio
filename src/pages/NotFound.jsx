@@ -12,17 +12,17 @@ export default function NotFound({ headingRef }) {
       <section className="notfound-body inner-rule">
         <span className="section-kicker">nothing here:</span>
         <p>
-          the page at <code>{window.location.hash || '/'}</code> doesn’t exist, or it moved.
+          the page at <code>{window.location.pathname}</code> doesn’t exist, or it moved.
         </p>
         <ul className="bullet-list">
           {chapters.map((item) => (
             <li key={item.id}>
-              <a href={`#${item.id}`}>{item.label}</a> · {item.subtitle.toLowerCase()}
+              <a href={`/${item.id}`}>{item.label}</a> · {item.subtitle.toLowerCase()}
             </li>
           ))}
         </ul>
       </section>
-      <NextPage href="#home" silhouette="bear">
+      <NextPage href="/" silhouette="bear">
         back to the start
       </NextPage>
     </div>

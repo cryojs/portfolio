@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('project gallery controls live in one bar beneath the media', async ({ page }) => {
-  await page.goto('/#projects')
+  await page.goto('/projects')
   const gallery = page.locator('.project-friction .project-gallery')
   const stage = await gallery.locator('.gallery-stage').boundingBox()
   const controls = await gallery.locator('.gallery-controls').boundingBox()
@@ -36,7 +36,7 @@ test('project gallery controls live in one bar beneath the media', async ({ page
   await expect(lightbox).toHaveCount(0)
 })
 test('project spreads alternate sides on desktop and lead with their kicker', async ({ page }) => {
-  await page.goto('/#projects')
+  await page.goto('/projects')
   const sides = await page.locator('.project-spread').evaluateAll((spreads) => spreads.map((spread) => {
     const info = spread.querySelector('.project-info').getBoundingClientRect()
     const gallery = spread.querySelector('.project-gallery').getBoundingClientRect()
@@ -56,7 +56,7 @@ test('project spreads alternate sides on desktop and lead with their kicker', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 test('project banners share one accent and sit just off the page colour', async ({ page }) => {
-  await page.goto('/#projects')
+  await page.goto('/projects')
   const read = () => page.locator('.project-spread').evaluateAll((spreads) => spreads.map((spread) => ({
     accent: getComputedStyle(spread).getPropertyValue('--gallery-accent').trim(),
     banner: getComputedStyle(spread.querySelector('.project-gallery')).backgroundColor,
@@ -85,7 +85,7 @@ test('mouse clicks emit a short-lived burst unless motion is reduced', async ({ 
     new MutationObserver((records) => records.forEach((record) => { window.__bursts += record.addedNodes.length }))
       .observe(document.querySelector('.custom-cursor-bursts'), { childList: true })
   })
-  await page.goto('/#contact')
+  await page.goto('/contact')
   await countBursts()
   await page.mouse.move(400, 700)
   await page.mouse.down()
@@ -102,7 +102,7 @@ test('mouse clicks emit a short-lived burst unless motion is reduced', async ({ 
   expect(await page.evaluate(() => window.__bursts)).toBe(0)
 })
 test('boba can be stirred with bounded pointer and keyboard input', async ({ page }) => {
-  await page.goto('/#about')
+  await page.goto('/about')
   const straw = page.getByRole('slider', { name: 'stir bubble tea' })
   await straw.focus()
   await page.keyboard.press('ArrowRight')

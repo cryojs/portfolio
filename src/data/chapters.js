@@ -35,20 +35,32 @@ export const pageTitles = {
   notfound: 'not found · jason sun',
 }
 
-export function resolveRoute(hash = '') {
-  const value = hash.replace(/^#\/?/, '')
-  if (['', 'home', 'intro', 'content'].includes(value))
-    return { page: 'home', anchor: null }
-  if (['experience', 'log'].includes(value))
-    return { page: 'work', anchor: null }
-  if (value.startsWith('work/'))
-    return { page: 'work', anchor: `work-${value.slice(5)}` }
-  if (['currently', 'skills', 'education'].includes(value))
-    return { page: 'about', anchor: value }
-  if (value.startsWith('projects/'))
-    return { page: 'projects', anchor: `project-${value.slice(9)}` }
-  return {
-    page: chapters.some((item) => item.id === value) ? value : 'notfound',
-    anchor: null,
+const aboutAnchors = ['currently', 'skills', 'education']
+
+// '/projects/posty' → { page: 'projects', anchor: 'project-posty' }
+export function resolveRoute(pathname = '/', hash = '') {
+  const [page = 'home', item, ...rest] = pathname.split('/').filter(Boolean)
+  const known = page === 'home' || chapters.some(({ id }) => id === page)
+  if (!known || rest.length) return { page: 'notfound', anchor: null }
+  if (item) {
+    if (page === 'work') return { page, anchor: `work-${item}` }
+    if (page === 'projects') return { page, anchor: `project-${item}` }
+    return { page: 'notfound', anchor: null }
   }
+  const section = hash.replace('#', '')
+  return {
+    page,
+    anchor: page === 'about' && aboutAnchors.includes(section) ? section : null,
+  }
+}
+
+// The site used to route on the hash. Returns the real path for an old
+// '#projects/posty' style link, or null when the hash isn't one.
+export function legacyPath(hash = '') {
+  const value = hash.replace(/^#\/?/, '')
+  if (['home', 'intro'].includes(value)) return '/'
+  if (['experience', 'log'].includes(value)) return '/work'
+  if (aboutAnchors.includes(value)) return `/about#${value}`
+  const { page } = resolveRoute(`/${value}`)
+  return value && page !== 'home' && page !== 'notfound' ? `/${value}` : null
 }

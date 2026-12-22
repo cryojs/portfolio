@@ -91,12 +91,12 @@ export default function Work({ headingRef, anchor }) {
       </PageIntro>
 
       <div className="work-list">
-        {experience.map((item) => (
-          <WorkEntry key={item.id} item={item} initiallyOpen={anchor === `work-${item.id}`} />
+        {experience.map((item, index) => (
+          <WorkEntry key={item.id} item={item} initiallyOpen={anchor ? anchor === `work-${item.id}` : index === 0} />
         ))}
       </div>
 
-      <NextPage href="#projects" silhouette="quill">
+      <NextPage href="/projects" silhouette="quill">
         see what i’m making
       </NextPage>
     </div>

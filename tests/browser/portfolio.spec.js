@@ -8,7 +8,7 @@ test('all pages load directly, expose navigation, and keep assets intact', async
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   for (const route of pages) {
-    await page.goto(`/#${route}`)
+    await page.goto(route === 'home' ? '/' : `/${route}`)
     await expect(page.locator(`.route-${route}`)).toBeVisible()
     await expect(page).toHaveTitle(/jason sun/)
     await expect(page.locator('.page-wipe')).toHaveCount(0)
@@ -39,7 +39,7 @@ test('all pages load directly, expose navigation, and keep assets intact', async
           await expect(stack.getByRole('button')).toHaveCount(0)
           await expect(page.locator('.about-object')).toHaveAttribute(
             'href',
-            '#about',
+            '/about',
           )
         }
       }
@@ -85,19 +85,19 @@ test('all pages load directly, expose navigation, and keep assets intact', async
 test('navigation transitions, keyboard focus, history, and deep links', async ({
   page,
 }) => {
-  await page.goto('/#home')
+  await page.goto('/')
   await page.locator('.projects-object').click({ force: true }) // home objects sway continuously
-  await expect(page).toHaveURL(/#projects$/)
+  await expect(page).toHaveURL(/\/projects$/)
   await expect(page.locator('h1')).toContainText('from thought')
   await expect(page.locator('h1')).toBeFocused()
   await expect(page.locator('.page-wipe')).toHaveCount(0)
-  await page.goto('/#projects/posty')
+  await page.goto('/projects/posty')
   await expect(page.locator('#project-posty details')).toHaveCount(0)
   await expect(page.locator('#project-posty h2')).toBeFocused()
   await page.reload()
   await expect(page.locator('#project-posty details')).toHaveCount(0)
   await page.goBack()
-  await expect(page).toHaveURL(/#projects$/)
+  await expect(page).toHaveURL(/\/projects$/)
   await page.goBack()
   await expect(page.locator('.home-scene')).toBeVisible()
   await page.goForward()
@@ -120,7 +120,7 @@ test('mobile, tablet, short desktop: no horizontal overflow', async ({
   ]) {
     await page.setViewportSize({ width, height })
     for (const route of pages) {
-      await page.goto(`/#${route}`)
+      await page.goto(route === 'home' ? '/' : `/${route}`)
       await expect(page.locator(`.route-${route}`)).toBeVisible()
       await expect(page.locator('.page-wipe')).toHaveCount(0)
       await page.evaluate(() => document.fonts.ready)
@@ -168,7 +168,7 @@ test('reduced motion, keyboard controls, and accessible email feedback', async (
   context,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/#home')
+  await page.goto('/')
   await page.keyboard.press('Tab')
   await expect(page.locator('.skip-link')).toBeFocused()
   await page.keyboard.press('Enter')
@@ -191,7 +191,7 @@ test('reduced motion, keyboard controls, and accessible email feedback', async (
 test('email fallback and broken screenshot keep the page usable', async ({
   page,
 }) => {
-  await page.goto('/#contact')
+  await page.goto('/contact')
   await page.evaluate(() =>
     Object.defineProperty(navigator.clipboard, 'writeText', {
       value: () => Promise.reject(new Error('denied')),
@@ -203,7 +203,7 @@ test('email fallback and broken screenshot keep the page usable', async ({
   await expect(page.getByRole('status')).toContainText(
     'couldn’t copy automatically',
   )
-  await page.goto('/#projects')
+  await page.goto('/projects')
   const gallery = page.locator('.project-friction .project-gallery')
   await gallery.locator('.gallery-track button').nth(1).click()
   await gallery.locator('.gallery-stage img').evaluate((img) => {
@@ -218,7 +218,7 @@ test('email fallback and broken screenshot keep the page usable', async ({
 test('dark by default, persistent icon theme toggle, and clear lowercase UI', async ({
   page,
 }, testInfo) => {
-  await page.goto('/#home')
+  await page.goto('/')
   await expect(page.locator('.site')).toHaveClass(/theme-dark/)
   const theme = page.getByRole('button', { name: 'dark theme' })
   await expect(theme).toHaveAccessibleName('dark theme')
@@ -236,7 +236,7 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
   const lightTheme = page.getByRole('button', { name: 'light theme' })
   await expect(lightTheme).toHaveAccessibleName('light theme')
   for (const route of pages) {
-    await page.goto(`/#${route}`)
+    await page.goto(route === 'home' ? '/' : `/${route}`)
     await expect(page.locator(`.route-${route}`)).toBeVisible()
     await expect(page.locator('.page-wipe')).toHaveCount(0)
     await expect(page.locator('.site')).toHaveClass(/theme-paper/)
@@ -247,7 +247,7 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
     })
   }
   await lightTheme.click()
-  await page.goto('/#work')
+  await page.goto('/work')
   await expect(page.locator('.work-page')).toBeVisible()
   await expect(page.locator('.site')).toHaveClass(/theme-dark/)
   await expect(page.locator('.work-entry')).toHaveCount(3)
@@ -264,7 +264,7 @@ test('dark by default, persistent icon theme toggle, and clear lowercase UI', as
 test('content fades into focus without a swipe or navbar animation', async ({
   page,
 }) => {
-  await page.goto('/#home')
+  await page.goto('/')
   await expect(page.locator('.page')).toHaveCSS(
     'animation-name',
     'content-focus',
@@ -277,11 +277,13 @@ test('content fades into focus without a swipe or navbar animation', async ({
   await expect(page.locator('.page')).toHaveCSS('animation-name', 'none')
 })
 
-test('work entries start collapsed and expand on demand', async ({ page }) => {
-  await page.goto('/#work')
+test('the first work entry starts open and entries toggle on demand', async ({ page }) => {
+  await page.goto('/work')
   const toggles = page.locator('.work-entry-toggle')
   await expect(toggles).toHaveCount(3)
-  for (const toggle of await toggles.all()) await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  for (const [index, toggle] of (await toggles.all()).entries())
+    await expect(toggle).toHaveAttribute('aria-expanded', String(index === 0))
+  await toggles.first().click()
   const first = page.locator('.work-entry').first()
   await expect(first.locator('.work-entry-highlights li').first()).not.toBeInViewport()
   await toggles.first().click()
@@ -304,11 +306,11 @@ test('work entries start collapsed and expand on demand', async ({ page }) => {
 })
 
 test('work deep links open their entry; unknown pages get a 404 and tab titles follow the page', async ({ page }) => {
-  await page.goto('/#work/usaco-guide')
+  await page.goto('/work/usaco-guide')
   await expect(page.locator('#work-usaco-guide .work-entry-toggle')).toHaveAttribute('aria-expanded', 'true')
   await expect(page.locator('#work-career-education-council .work-entry-toggle')).toHaveAttribute('aria-expanded', 'false')
   await expect(page).toHaveTitle('work · jason sun')
-  await page.goto('/#definitely-not-a-page')
+  await page.goto('/definitely-not-a-page')
   await expect(page.locator('.notfound-page h1')).toContainText('lost in')
   await expect(page).toHaveTitle('not found · jason sun')
   await page.getByRole('link', { name: 'back to the start' }).click()
@@ -319,10 +321,25 @@ test('work deep links open their entry; unknown pages get a 404 and tab titles f
 test('phone header stays on one row with every destination reachable', async ({ page }) => {
   for (const width of [320, 390, 600]) {
     await page.setViewportSize({ width, height: 800 })
-    await page.goto('/#projects')
+    await page.goto('/projects')
     const header = await page.locator('.site-header').boundingBox()
     expect(header.height).toBeLessThanOrEqual(64)
     for (const link of await page.locator('.site-header nav a').all()) await expect(link).toBeInViewport()
     await expect(page.locator('.theme-toggle')).toBeInViewport()
   }
+})
+
+test('old hash links land on their real paths', async ({ page }) => {
+  for (const [from, to] of [
+    ['/#projects', '/projects'],
+    ['/#projects/posty', '/projects/posty'],
+    ['/#education', '/about#education'],
+    ['/#home', '/'],
+  ]) {
+    await page.goto('about:blank')
+    await page.goto(from)
+    await expect(page).toHaveURL(new RegExp(`:\\d+${to}$`))
+  }
+  await page.goto('/projects/posty')
+  await expect(page.locator('#project-posty h2')).toBeInViewport()
 })

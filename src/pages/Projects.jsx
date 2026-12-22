@@ -42,6 +42,11 @@ function ProjectLinks({ item }) {
           live project
         </LinkBadge>
       )}
+      {item.fullVideo && (
+        <LinkBadge brand="web" href={item.fullVideo} external>
+          full video
+        </LinkBadge>
+      )}
       {item.storeLinks?.map((link) => {
         const [brand, label] = storeBrands[link.label.toLowerCase()]
         return (
@@ -73,6 +78,13 @@ export default function Projects({ headingRef }) {
               <h2 tabIndex={-1}>{item.title}</h2>
               {item.context && <ProjectContext context={item.context} />}
               <p className="project-description">{item.description}</p>
+              {item.role && (
+                <p className="project-tech">
+                  <span className="project-tech-label">{item.role.team}</span>
+                  <span className="sr-only">: </span>
+                  {item.role.part}
+                </p>
+              )}
               <p className="project-tech">
                 <span className="project-tech-label">built with</span>
                 <span className="sr-only">: </span>
@@ -117,7 +129,7 @@ export default function Projects({ headingRef }) {
         </section>
       )}
 
-      <NextPage href="#contact" silhouette="letter">
+      <NextPage href="/contact" silhouette="letter">
         let’s talk about it
       </NextPage>
     </div>

@@ -66,13 +66,16 @@ export const experience = [
   },
 ]
 
+// `preview` is the image shown when a project's own URL is shared.
 export const projects = [
   {
     id: 'posty',
     title: 'Posty',
+    preview: { src: '/projects/posty/video-poster.jpg', width: 1920, height: 1080, alt: 'Posty landing page' },
     dates: 'Nov. 2026',
     context: { icon: 'trophy', prefix: '1st at', label: 'Terminal X26', href: 'https://events.cantutor.ai/results' },
     description: 'A voice-controlled delivery robot that maps a building with lidar and drives itself to any room, with a live 3D control room in the browser.',
+    role: { team: 'team of 8', part: 'I wrote the ROS 2 bridge to the motor controller and built the 3D control room.' },
     tech: ['ROS 2', 'Python', 'React', 'TypeScript', 'Three.js', 'VoiceOS'],
     github: 'https://github.com/CryoJS/posty',
     live: 'https://postybot.app/',
@@ -133,10 +136,12 @@ export const projects = [
   {
     id: 'friction',
     title: 'Friction',
+    preview: { src: '/projects/friction/video-poster.jpg', width: 1920, height: 1080, alt: 'Friction home page' },
     dates: 'Sept. 2026',
     // Optional: where or why a project was made, shown beside its dates.
     context: { prefix: 'Browserbase finalist at', label: 'Hack the North 2026', href: 'https://hackthenorth.com/' },
     description: 'An AI-powered QA control room that tests live websites, surfaces UX friction, verifies fixes, and creates pull requests.',
+    role: { team: 'team of 4', part: 'I led the React control room and built the scan flow and live path view.' },
     tech: ['React', 'TypeScript', 'Browserbase', 'OpenAI API', 'React Flow'],
     github: 'https://github.com/CryoJS/friction',
     live: 'https://friction-d95.pages.dev/',
@@ -208,11 +213,13 @@ export const projects = [
   {
     id: 'tidebreak',
     title: 'Tidebreak',
+    preview: { src: '/projects/tidebreak/video-poster.jpg', width: 1280, height: 800, alt: 'Tidebreak gameplay' },
     dates: 'Apr. 2026 to July 2026',
     context: { icon: 'scratch', prefix: 'built from scratch on', label: 'MonoGame' },
     description: 'A 2D platformer with hand-written physics for wall jumps, slides, ziplines, and swimming, plus water that spreads by flood fill. The in-game level editor has save, load, and undo/redo, all running on my own stack, queue, BST, and merge sort.',
     tech: ['C#', 'MonoGame', 'Gum UI'],
     github: 'https://github.com/CryoJS/tidebreak',
+    fullVideo: 'https://youtu.be/nmO3E6TPRrE',
     media: {
       variant: 'tidebreak',
       gameplay: '/projects/tidebreak/tidebreak-gameplay-sliding.png',
@@ -223,7 +230,7 @@ export const projects = [
       gallery: [
         {
           type: 'video',
-          src: '/projects/tidebreak/tidebreak-demo.webm',
+          src: '/projects/tidebreak/tidebreak-demo.mp4',
           poster: '/projects/tidebreak/video-poster.jpg',
           alt: 'Tidebreak demo: building a level in the map editor, then clearing levels from easy to hard',
         },
@@ -261,6 +268,7 @@ export const smallProjects = [
   {
     id: 'readify',
     title: 'Readify',
+    preview: { src: '/projects/readify/video-poster.jpg', width: 1280, height: 720, alt: 'Readify browser extension' },
     dates: 'Sept. 2026 to Oct. 2026',
     description: 'A cross-browser accessibility extension that personalizes typography and uses AI to explain and answer questions about webpages.',
     tech: ['WXT', 'React', 'TypeScript', 'Gemini API', 'Groq API', 'xAI API'],
@@ -274,6 +282,7 @@ export const smallProjects = [
   {
     id: 'refrain',
     title: 'Refrain',
+    preview: { src: '/projects/refrain/refrain-timer.png', width: 1626, height: 714, alt: 'Refrain focus timer' },
     dates: 'July 2026 to Sept. 2026',
     description: 'A customizable Pomodoro workspace with accurate background timers, reorderable tasks, notes, and live activity visualizations.',
     tech: ['Next.js', 'React', 'TypeScript', 'dnd-kit', 'Recharts'],

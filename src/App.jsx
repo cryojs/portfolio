@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { chapters, pageTitles, resolveRoute } from './data/chapters'
+import { chapters, legacyPath, pageTitles, resolveRoute } from './data/chapters'
 import { profile } from './data/portfolio'
 import { BrandMark, Star } from './components/Editorial'
 import CyberBackdrop from './components/CyberGraphics'
@@ -12,10 +12,13 @@ import NotFound from './pages/NotFound'
 import './pages/InnerPages.css'
 import CustomCursor from './components/CustomCursor'
 
-const readRoute = () => ({
-  ...resolveRoute(window.location.hash),
-  hash: window.location.hash,
-})
+const readRoute = () => {
+  // Only the root ever carried old hash routes.
+  const moved = window.location.pathname === '/' && legacyPath(window.location.hash)
+  if (moved) window.history.replaceState(window.history.state, '', moved)
+  const { pathname, hash } = window.location
+  return { ...resolveRoute(pathname, hash), path: pathname + hash }
+}
 const pages = {
   home: Home,
   about: About,
@@ -47,12 +50,12 @@ export default function App() {
   const headingRef = useRef(null)
   const navRef = useRef(null)
   const routeRef = useRef(route)
-  const lastPlacedHash = useRef(route.hash)
+  const lastPlacedPath = useRef(route.path)
 
   useEffect(() => {
     const sync = () => {
       const next = readRoute()
-      if (next.hash === routeRef.current.hash) return
+      if (next.path === routeRef.current.path) return
       next.restoreY = window.history.state?.portfolio?.scrollY
       routeRef.current = next
       setRoute(next)
@@ -76,7 +79,7 @@ export default function App() {
     const focusTarget = target?.querySelector('h2, h3') || headingRef.current
     if (
       focusTarget &&
-      (lastPlacedHash.current !== route.hash || route.anchor)
+      (lastPlacedPath.current !== route.path || route.anchor)
     ) {
       focusTarget.setAttribute('tabindex', '-1')
       focusTarget.focus({ preventScroll: true })
@@ -90,7 +93,7 @@ export default function App() {
     }
     place()
     const frame = requestAnimationFrame(place)
-    lastPlacedHash.current = route.hash
+    lastPlacedPath.current = route.path
     return () => cancelAnimationFrame(frame)
   }, [route])
 
@@ -143,13 +146,14 @@ export default function App() {
     )
       return
     const href = link.getAttribute('href')
-    if (!href?.startsWith('#')) return
-    event.preventDefault()
     if (href === '#content') {
+      event.preventDefault()
       headingRef.current?.focus()
       return
     }
-    if (href === window.location.hash) return
+    if (!href?.startsWith('/') || link.target) return
+    event.preventDefault()
+    if (href === window.location.pathname + window.location.hash) return
     window.history.replaceState(
       { ...window.history.state, portfolio: { scrollY: window.scrollY } },
       '',
@@ -170,7 +174,7 @@ export default function App() {
         skip to content
       </a>
       <header className="site-header">
-        <a href="#home" className="wordmark" aria-label="Jason Sun · home">
+        <a href="/" className="wordmark" aria-label="Jason Sun · home">
           <Star brand />
           <span>jason sun</span>
         </a>
@@ -183,7 +187,7 @@ export default function App() {
           {chapters.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`/${item.id}`}
               aria-current={route.page === item.id ? 'page' : undefined}
             >
               {item.label.toLowerCase()}
@@ -192,7 +196,7 @@ export default function App() {
         </nav>
         <div className="header-controls">
           {route.page !== 'home' && (
-            <a href="#home" className="home-control">
+            <a href="/" className="home-control">
               ↖ home
             </a>
           )}
@@ -229,9 +233,6 @@ export default function App() {
       <footer className="site-footer" key={`footer-${route.page}`}>
         <span className="site-footer-copy">© {new Date().getFullYear()} jason sun</span>
         <span className="site-footer-links">
-          <a href="/Jason%20Sun%20-%20Resume.pdf" target="_blank" rel="noreferrer">
-            resume ↗
-          </a>
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
             <BrandMark brand="linkedin" /> linkedin ↗
           </a>
