@@ -4,7 +4,6 @@
   --music-accent: var(--blue);
   --music-hot: var(--luminous);
   --music-rail: #8e9bea80;
-  --music-press: #2024ef18;
   --music-card: #e4e8ff;
   --music-soft: #343b6b;
   --music-rule: #7f8bd0;
@@ -13,7 +12,6 @@
   --music-accent: #8593ff;
   --music-hot: #fff;
   --music-rail: #8593ff40;
-  --music-press: #8593ff2e;
   --music-card: #0e1018;
   --music-soft: var(--muted);
   --music-rule: #5a607c;
@@ -95,10 +93,6 @@
   align-items: center;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.music-card .music-more-toggle[aria-expanded='true'] {
-  background: var(--music-press);
 }
 
 .music-card button:not(.slant-key):focus-visible,

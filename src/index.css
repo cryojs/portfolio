@@ -1935,15 +1935,15 @@ summary {
   pointer-events: none;
 }
 
-/* One frame for every picture, and the song card: a thin line with drafting ticks just outside
-   its corners. */
+/* One thin frame for every picture and panel. The ones that are a single big
+   button also get drafting ticks just outside their corners. */
 :is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media, .music-details-popover) {
   --tick: color-mix(in srgb, var(--foreground) 62%, transparent);
   position: relative;
   border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
   transition: border-color .25s;
 }
-:is(.photo-frame, .project-gallery, .small-project-thumb, .project-pick-media, .music-details-popover)::before {
+:is(.photo-frame, .project-pick-media)::before {
   content: '';
   position: absolute;
   inset: -5px;
@@ -1959,17 +1959,13 @@ summary {
   mask-repeat: no-repeat;
   transition: inset .25s var(--ease);
 }
-/* Hovering any picture lights its frame and lets the corners out. */
-:is(.photo-frame, .project-gallery):hover,
-.photo-frame:focus-within,
-.small-project:hover .small-project-thumb,
+/* Pointing at one lights its frame and lets the corners out. */
+.photo-frame:is(:hover, :focus-within),
 .project-pick:is(:hover, :focus-visible) .project-pick-media {
   --tick: var(--accent-text);
   border-color: var(--accent-text);
 }
-:is(.photo-frame, .project-gallery):hover::before,
-.photo-frame:focus-within::before,
-.small-project:hover .small-project-thumb::before,
+.photo-frame:is(:hover, :focus-within)::before,
 .project-pick:is(:hover, :focus-visible) .project-pick-media::before { inset: -8px; }
 
 /* Every page's emblem: one solid shape in an orbit, bending the grid. */
