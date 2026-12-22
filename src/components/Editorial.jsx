@@ -66,9 +66,10 @@ export function PhotoGallery({ photos }) {
               aria-label={`photo ${index + 1}: ${photo.alt}`}
               aria-current={index === active ? 'true' : undefined}
             >
-              <span />
+              <span style={{ '--i': index }} />
             </button>
           ))}
+          <i style={{ '--i': photos.length }} />
         </div>
         <p className="photo-line">
           <PyIndex name="photos" index={active} />

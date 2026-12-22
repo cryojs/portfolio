@@ -141,9 +141,10 @@ export default function ProjectGallery({ media, title }) {
                 title={captionFor(item)}
                 onClick={() => goToSlide(index)}
               >
-                <span />
+                <span style={{ '--i': index }} />
               </button>
             ))}
+            <i style={{ '--i': slides.length }} />
           </div>
         )}
         <div className="gallery-bar">

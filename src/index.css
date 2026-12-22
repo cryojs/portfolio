@@ -2092,45 +2092,60 @@ summary {
 /* A scale with one stop per picture, drawn in the same thin lines as the grid
    and the corner ticks. The marker slides to the current stop. */
 .scale-track {
-  --stop: calc(100% / var(--stops));
+  /* The last tick takes the final pixel; the stops share what is left. Odd
+     heights keep every line on whole pixels around one centre. */
+  --stop: calc((100% - 1px) / var(--stops));
   --rule: color-mix(in srgb, var(--foreground) 34%, transparent);
   position: relative;
   display: flex;
-  height: 26px;
+  height: 27px;
 }
 .scale-track button {
-  position: relative;
   flex: 1 1 0;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
-/* The line, with a tick where each stop begins and one to close the last. */
-.scale-track span {
+/* The line, with a tick where each stop begins and one to close the last. The
+   ticks and the marker's ends are all placed by the same sum from the left, so
+   they round to the same pixel. */
+.scale-track :is(span, i) {
   position: absolute;
-  inset: calc(50% - 3px) 0 auto;
+  top: 10px;
+  left: calc(var(--stop) * var(--i));
+  width: var(--stop);
   height: 7px;
-  border-left: 1px solid var(--rule);
-  background: linear-gradient(var(--rule) 0 0) 0 50% / 100% 1px no-repeat;
+  background:
+    linear-gradient(var(--rule) 0 0) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rule) 0 0) 0 50% / 100% 1px no-repeat;
 }
-.scale-track button:last-of-type span { border-right: 1px solid var(--rule); }
+.scale-track i { width: 1px; pointer-events: none; }
 .scale-track button:hover { --rule: var(--foreground); }
+.scale-track::before,
 .scale-track::after {
   content: '';
   position: absolute;
-  top: calc(50% - 5px);
-  left: calc(var(--stop) * var(--at));
-  width: calc(var(--stop) + 1px);
+  z-index: 1;
+  top: 8px;
   height: 11px;
-  border: solid var(--accent-text);
-  border-width: 0 1px;
-  background: linear-gradient(var(--accent-text) 0 0) 0 50% / 100% 3px no-repeat;
   pointer-events: none;
   transition: left .4s var(--ease);
 }
-.scale-track:has(button:last-of-type[aria-current])::after { width: var(--stop); }
+.scale-track::before {
+  left: calc(var(--stop) * (var(--at) + 1));
+  width: 1px;
+  background: var(--accent-text);
+}
+.scale-track::after {
+  left: calc(var(--stop) * var(--at));
+  width: var(--stop);
+  background:
+    linear-gradient(var(--accent-text) 0 0) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--accent-text) 0 0) 0 50% / 100% 3px no-repeat;
+}
 @media (prefers-reduced-motion: reduce) {
+  .scale-track::before,
   .scale-track::after { transition: none; }
 }
 
