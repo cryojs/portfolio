@@ -1721,10 +1721,6 @@ summary {
   background: #0a66c2;
 }
 
-.brand-mark-ideas {
-  background: #172ce8;
-}
-
 .brand-mark-image {
   width: 20px;
   height: 20px;
@@ -1807,7 +1803,6 @@ summary {
 .link-badge-linkedin { --badge-bg: #c8e1f4; }
 .link-badge-instagram { --badge-bg: #f6d3e6; }
 .link-badge-web { --badge-bg: #d4ddff; }
-.link-badge-ideas { --badge-bg: #dcd9ff; }
 .inner-page .link-badge:is(:hover, :focus-visible) {
   background: color-mix(in srgb, white 50%, var(--badge-bg, #d8ddff));
   color: var(--ink);
@@ -2013,6 +2008,25 @@ summary {
 .about-page .about-portrait .photo { height: 100%; border: 0; box-shadow: none; }
 
 .education-coop { white-space: nowrap; }
+
+/* A link to another page of this site: the header's slanted tab, inline. */
+.page-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  margin: 0 .16em;
+  padding: 0 14px 1px 16px;
+  background: var(--blue);
+  color: #fff;
+  font: 600 .86em/1 'Inter Variable', sans-serif;
+  vertical-align: middle;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 100%, 9px 100%);
+  transition: background-color .2s;
+}
+.page-chip svg { transition: transform .25s var(--ease); }
+.page-chip:is(:hover, :focus-visible) { background: #3a50ff; }
+.page-chip:is(:hover, :focus-visible) svg { transform: translateX(2px); }
 
 /* ---------- photos ---------- */
 .photo-frame { aspect-ratio: 1; }

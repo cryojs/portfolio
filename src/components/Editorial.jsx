@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ChevronsRight, Globe, Lightbulb } from 'lucide-react'
+import { ChevronsRight, Globe } from 'lucide-react'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons'
 import Silhouette from './Silhouette'
 
@@ -119,7 +119,7 @@ const brandImages = {
 }
 
 export function BrandMark({ brand }) {
-  const Icon = { github: GithubIcon, linkedin: LinkedinIcon, instagram: InstagramIcon, web: Globe, ideas: Lightbulb }[brand]
+  const Icon = { github: GithubIcon, linkedin: LinkedinIcon, instagram: InstagramIcon, web: Globe }[brand]
   const image = brandImages[brand]
   const className = `brand-mark brand-mark-${brand}${image ? ' brand-mark-image' : ''}`
   return <span className={className} aria-hidden="true">
@@ -156,26 +156,30 @@ export function PageIntro({ children, headingRef, lines }) {
   )
 }
 
-const PULL_WHEEL = 520
-const PULL_TOUCH = 150
+const PULL_WHEEL = 480
+const PULL_TOUCH = 140
 
-// Scrolling on past the end of the page fills the link, then follows it. The
-// scroll that arrives at the bottom never counts: it takes a fresh one.
+// Scrolling on past the end lifts the page and fills the link, then follows
+// it. Leftover momentum from arriving at the bottom only ever slows down, so
+// it is told apart from a push: a fresh scroll, one that speeds up, or one
+// that simply keeps going.
 function usePull(ref, enabled) {
   useEffect(() => {
     const link = ref.current
     if (!enabled || !link) return undefined
+    const root = document.documentElement
     let amount = 0
     let armed = false
     let done = false
     let lastWheel = performance.now()
+    let lastDelta = 0
+    let endedAt = 0
     let touchY = null
     let idle = 0
-    const atEnd = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    const atEnd = () => window.innerHeight + window.scrollY >= root.scrollHeight - 2
     const set = (value) => {
       amount = Math.max(0, Math.min(1, value))
-      link.style.setProperty('--pull', amount)
+      root.style.setProperty('--pull', amount)
       link.dataset.pulling = amount > 0
     }
     const release = () => {
@@ -189,16 +193,28 @@ function usePull(ref, enabled) {
     }
     const wheel = (event) => {
       if (event.ctrlKey || done) return
-      const gap = event.timeStamp - lastWheel
-      lastWheel = event.timeStamp
-      if (event.deltaY <= 0 || !atEnd()) return release()
-      if (!armed && gap < 180) return
-      armed = true
+      const now = event.timeStamp
       const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY
+      const gap = now - lastWheel
+      const before = lastDelta
+      lastWheel = now
+      lastDelta = delta
+      if (delta <= 0 || !atEnd()) {
+        endedAt = 0
+        release()
+        return
+      }
+      endedAt ||= now
+      const settled = now - endedAt
+      armed ||=
+        gap > 120 ||
+        (settled > 120 && delta > before * 1.3 + 4) ||
+        (settled > 350 && delta >= 20 && delta >= before)
+      if (!armed) return
       set(amount + Math.min(delta, 120) / PULL_WHEEL)
       clearTimeout(idle)
       if (amount >= 1) go()
-      else idle = setTimeout(release, 700)
+      else idle = setTimeout(release, 450)
     }
     const touchStart = (event) => {
       touchY = event.touches.length === 1 && atEnd() ? event.touches[0].clientY : null
@@ -220,6 +236,7 @@ function usePull(ref, enabled) {
     window.addEventListener('touchcancel', release, options)
     return () => {
       clearTimeout(idle)
+      root.style.removeProperty('--pull')
       window.removeEventListener('wheel', wheel)
       window.removeEventListener('touchstart', touchStart)
       window.removeEventListener('touchmove', touchMove)
@@ -229,8 +246,8 @@ function usePull(ref, enabled) {
   }, [ref, enabled])
 }
 
-// The way on to the next page: where it goes, a line about it, and a pull.
-export function NextPage({ href, name, children, silhouette, kicker = 'next page:', pull = true }) {
+// The way on to the next page. Click it, or keep scrolling.
+export function NextPage({ href, name, silhouette, kicker = 'next page:', pull = true }) {
   const ref = useRef(null)
   usePull(ref, pull)
   return (
@@ -240,8 +257,6 @@ export function NextPage({ href, name, children, silhouette, kicker = 'next page
         {name}
         <ChevronsRight className="next-page-chevron" aria-hidden="true" size={34} strokeWidth={2} />
       </span>
-      <span className="next-page-line">{children}</span>
-      {pull && <span className="next-page-hint" aria-hidden="true">click, or keep scrolling</span>}
       <Silhouette kind={silhouette} className="next-page-silhouette" />
     </a>
   )

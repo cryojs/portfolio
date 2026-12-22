@@ -1,7 +1,7 @@
 // Add your own files to public/photos, then set src to '/photos/filename.webp'.
 // Empty or failed sources intentionally render a designed, labelled photo placeholder.
 export const photographs = [
-  { src: '/photos/selfie-spain.webp', place: 'spain', alt: 'Jason outdoors in Spain', position: 'center 45%' },
+  { src: '/photos/selfie-spain.webp', place: 'me', alt: 'Jason outdoors in Spain', position: 'center 45%' },
   { src: '/photos/spain.webp', place: 'spain', alt: 'A view from Spain', position: 'center' },
   { src: '/photos/selfie-toronto.webp', place: 'toronto', alt: 'Jason outdoors in Toronto', position: 'center' },
   { src: '/photos/toronto.webp', place: 'toronto', alt: 'A view from Toronto', position: 'center' },

@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { ChevronsRight } from 'lucide-react'
 import { aboutCopy, photographs } from '../data/editorial'
 import { education, experience, profile, projects } from '../data/portfolio'
 import { LinkBadge, NextPage, PageIntro, PhotoGallery, Star } from '../components/Editorial'
@@ -52,9 +53,10 @@ export default function About({ headingRef }) {
             </li>
             <li>
               turning inspiration into ideas into working{' '}
-              <LinkBadge brand="ideas" href="/projects">
+              <a className="page-chip" href="/projects">
                 projects
-              </LinkBadge>
+                <ChevronsRight size={15} strokeWidth={2.4} aria-hidden="true" />
+              </a>
             </li>
             <li>
               elsewhere:{' '}
@@ -204,9 +206,7 @@ export default function About({ headingRef }) {
         </div>
       </div>
 
-      <NextPage href="/work" name="work" silhouette="bear">
-        learning by doing
-      </NextPage>
+      <NextPage href="/work" name="work" silhouette="bear" />
     </div>
   )
 }

@@ -367,7 +367,6 @@
 /* ---------- hand-off to the next chapter ---------- */
 
 .next-page {
-  --pull: 0;
   position: relative;
   display: grid;
   justify-items: start;
@@ -398,15 +397,13 @@
   inset: 0;
   z-index: -1;
   background: #5468ff;
-  transform: scaleX(var(--pull));
+  transform: scaleX(var(--pull, 0));
   transform-origin: left;
   transition: transform .3s var(--ease);
 }
 .next-page:is(:hover, :focus-visible) .next-page-tail::before { transform: scaleX(1); }
 .next-page-chevron { transition: transform .35s var(--ease); }
 .next-page:is(:hover, :focus-visible, [data-pulling='true']) .next-page-chevron { transform: translateX(6px); }
-.next-page-line { margin-top: 20px; font-size: 18px; line-height: 1.5; }
-.next-page-hint { margin-top: 4px; color: var(--muted); font: 13px/1.6 var(--mono); }
 .next-page > .next-page-silhouette {
   position: absolute;
   right: 22px;
@@ -415,7 +412,7 @@
   height: 190px;
   color: var(--blue);
   pointer-events: none;
-  transform: translateY(calc(var(--pull) * -22px));
+  transform: translateY(calc(var(--pull, 0) * -22px));
   transition: transform .4s var(--ease);
 }
 .next-page:is(:hover, :focus-visible) > .next-page-silhouette {
@@ -445,7 +442,7 @@
 
 @media (max-width: 760px) {
   .project-spreads { gap: 64px; }
-  .next-page { margin-top: 80px; padding: 0 0 28px; }
+  .next-page { margin-top: 80px; padding: 0 0 36px; }
   .next-page > .next-page-silhouette { width: 104px; height: 104px; right: 0; }
 }
 
@@ -483,3 +480,27 @@
   text-underline-offset: 4px;
 }
 .notfound-body a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+/* ---------- moving on to the next page ---------- */
+
+/* The page lifts with the pull, so every bit of scroll shows. */
+:is(.site > .page, .site-footer) {
+  translate: 0 calc(var(--pull, 0) * -96px);
+  transition: translate .22s ease-out;
+}
+.is-advancing :is(.site > .page, .site-footer, .cyber-backdrop) { animation: none; transition: none; }
+.is-advancing .site-header { view-transition-name: site-header; }
+.is-advancing::view-transition-old(root),
+.is-advancing::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: .75s cubic-bezier(.3, .1, .15, 1) both;
+}
+.is-advancing::view-transition-old(root) { animation-name: page-leave; }
+.is-advancing::view-transition-new(root) { animation-name: page-arrive; }
+.is-advancing::view-transition-old(site-header) { display: none; }
+.is-advancing::view-transition-new(site-header) { animation: none; }
+@keyframes page-leave { to { transform: translateY(-100%); } }
+@keyframes page-arrive { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.site > .page, .site-footer) { translate: none; }
+}

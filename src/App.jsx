@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { chapters, legacyPath, pageTitles, pathFor, resolveRoute } from './data/chapters'
 import { profile } from './data/portfolio'
 import { BrandMark, Star } from './components/Editorial'
@@ -23,6 +24,23 @@ const pages = {
   projects: Projects,
   contact: Contact,
   notfound: NotFound,
+}
+
+// Moves on to the next page as if it sat right below this one: the old view
+// slides up and out while the new one follows it in. The header stays put.
+function advance(go) {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || still) return go()
+  const root = document.documentElement
+  // Momentum left over from the pull shouldn't scroll the page arriving.
+  const hold = (event) => event.preventDefault()
+  window.addEventListener('wheel', hold, { passive: false })
+  root.classList.add('is-advancing')
+  const end = () => {
+    window.removeEventListener('wheel', hold)
+    root.classList.remove('is-advancing')
+  }
+  document.startViewTransition(() => flushSync(go)).finished.then(end, end)
 }
 
 export default function App() {
@@ -156,7 +174,9 @@ export default function App() {
       '',
     )
     window.history.pushState({ portfolio: {} }, '', href)
-    window.dispatchEvent(new Event('portfolio:navigate'))
+    const go = () => window.dispatchEvent(new Event('portfolio:navigate'))
+    if (link.matches('.next-page')) advance(go)
+    else go()
   }
 
   const Page = pages[route.page]

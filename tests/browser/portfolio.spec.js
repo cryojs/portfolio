@@ -282,7 +282,7 @@ test('work deep links open their entry; unknown pages get a 404 and tab titles f
   await page.goto('/definitely-not-a-page')
   await expect(page.locator('.notfound-page h1')).toContainText('lost in')
   await expect(page).toHaveTitle('not found · jason sun')
-  await page.getByRole('link', { name: 'back to the start' }).click()
+  await page.getByRole('link', { name: 'go to: about' }).click()
   await expect(page.locator('.route-about')).toBeVisible()
   await expect(page).toHaveTitle('jason sun · developer & cs student')
 })
@@ -320,7 +320,7 @@ test('scrolling on past the end opens the next page, but arriving there does not
   await page.waitForTimeout(500)
   await page.mouse.move(600, 500)
   // One unbroken scroll that slams into the bottom stays put.
-  for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 400)
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 700 - i * 50)
   await page.waitForTimeout(1000)
   await expect(page.locator('.route-about')).toBeVisible()
   const link = page.locator('.next-page')
@@ -335,5 +335,6 @@ test('scrolling on past the end opens the next page, but arriving there does not
     await page.waitForTimeout(60)
   }
   await expect(page).toHaveURL(/\/work$/)
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(200)
+  await expect(page.locator('html')).not.toHaveClass(/is-advancing/)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
