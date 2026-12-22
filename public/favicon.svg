@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <defs>
-    <mask id="star-core-cutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
-      <rect width="200" height="200" fill="#fff"/>
-      <path d="M113 6Q114 78 188 88Q116 104 87 194Q91 121 12 112Q86 95 113 6Z" fill="#000" transform="translate(100 100) scale(.40) translate(-100 -100)"/>
-    </mask>
-  </defs>
-  <path d="M20 0H200L180 200H0Z" fill="#172ce8"/>
-  <g transform="translate(100 100) scale(1.06) translate(-100 -100)">
-    <path d="M113 6Q114 78 188 88Q116 104 87 194Q91 121 12 112Q86 95 113 6Z" fill="#050609" stroke="#050609" stroke-width="16" stroke-linejoin="round"/>
-    <path d="M113 6Q114 78 188 88Q116 104 87 194Q91 121 12 112Q86 95 113 6Z" fill="#f1f1f4" mask="url(#star-core-cutout)"/>
-  </g>
+  <!-- The header's slanted tab with the logo's star, solid and a little fuller so it holds at 16px. -->
+  <path d="M0 0H176L200 200H24Z" fill="#172ce8"/>
+  <path d="M112 5Q118 74 191 87Q122 108 88 195Q86 125 9 113Q80 93 112 5Z" fill="#f1f1f4" transform="translate(100 100) scale(.88) translate(-100 -100)"/>
 </svg>
